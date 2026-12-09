@@ -3,7 +3,7 @@ import Foundation
 protocol FirstLaunchServiceProtocol {
     
     // Проверит был ли запуск ранее
-    func checkFirstLaunch() -> Bool
+    func thisIsFirst() -> Bool
     
     // Сохранит факт запуска
     func saveFirstLaunch()

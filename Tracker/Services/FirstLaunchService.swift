@@ -28,7 +28,7 @@ extension FirstLaunchService: FirstLaunchServiceProtocol {
     
     // MARK: - Methods
     
-    func checkFirstLaunch() -> Bool {
+    func thisIsFirst() -> Bool {
         isFirstLaunch
     }
     
