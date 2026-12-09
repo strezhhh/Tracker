@@ -9,8 +9,8 @@ struct LabelFontStyle {
 
 // Кастомные шрифты
 enum Fonts {
-    static let YPBold32 = LabelFontStyle (
-        font: .boldSystemFont(ofSize: 32),
+    static let YPBold34 = LabelFontStyle (
+        font: .boldSystemFont(ofSize: 34),
     )
     
     static let YPBold32 = LabelFontStyle (
