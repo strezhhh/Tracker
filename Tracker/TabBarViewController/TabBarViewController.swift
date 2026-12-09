@@ -1,21 +1,58 @@
 import UIKit
 import Logging
 
-final class TabBarViewController: UIViewController {
+final class TabBarViewController: UITabBarController {
     
     // MARK: - Private Properties
     
     // переменная хранит название иконки ТабБара для кнопки "Трекеры"
     let trackersIconName = "TrackersIcon"
     
+    // хранит название для трекеров
+    let trackersTitle = "Трекеры"
+    
     // переменная хранит название иконки ТабБара для "Статистика"
     let statsIconName = "StatisticsIcon"
+    
+    // хранит название для статистики
+    let statsTitle = "Статистика"
     
     // MARK: - Lifecycle
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        setupViewControllers()
+    }
+    
+    // MARK: - Private Methods
+    
+    // Метод создаст две кнопки ТабБары с контроллерами
+    private func setupViewControllers() {
+        
+        let trackersViewController = TrackersViewController()
+        let statisticsViewController = StatisticsViewController()
 
+        let trackersNavigationController = UINavigationController (
+            rootViewController: trackersViewController
+        )
+        let statisticsNavigationController = UINavigationController (
+            rootViewController: statisticsViewController
+        )
+        
+        
+        trackersNavigationController.tabBarItem = UITabBarItem(
+            title: trackersTitle,
+            image: UIImage(named: trackersIconName),
+            selectedImage: nil
+        )
+
+        statisticsNavigationController.tabBarItem = UITabBarItem(
+            title: statsTitle,
+            image: UIImage(named: statsIconName),
+            selectedImage: nil
+        )
+        
+        self.viewControllers = [trackersNavigationController, statisticsNavigationController]
     }
     
     
