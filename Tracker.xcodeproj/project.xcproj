@@ -30,7 +30,7 @@
         {
           "target": "Tracker",
           "exclusions": [
-            "Info.plist",
+            "Application/Info.plist",
           ],
         },
       ],
