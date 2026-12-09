@@ -9,7 +9,7 @@ final class FirstLaunchService {
     
     private var isFirstLaunch: Bool {
         get {
-            (storage.string(forKey: "\(Keys.isFirstLaunch.rawValue)")) ?? true
+            (storage.bool(forKey: "\(Keys.isFirstLaunch.rawValue)")) ?? true
         }
         set {
             storage.set(newValue, forKey: "\(Keys.isFirstLaunch.rawValue)")
