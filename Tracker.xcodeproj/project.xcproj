@@ -71,7 +71,7 @@
         "CURRENT_PROJECT_VERSION": "1",
         "DEVELOPMENT_TEAM": "BGRF6AXZH6",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_FILE": "Tracker/Info.plist",
+        "INFOPLIST_FILE": "Tracker/Application/Info.plist",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.productivity",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
