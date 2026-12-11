@@ -6,10 +6,7 @@ final class TrackersViewController: UIViewController {
     
     // MARK: - Private Properties
     
-    private let trackerTitleLabelIdentifier = "Трекеры"
-    private let searchFieldPlaceholder = "Поиск"
     private let stubImageIdentifier = "stubImage"
-    private let stubLabelIdentifier = "Что будем отслеживать?"
     
     private var addTrackerImageView: UIImageView?
     private var dateLabel: UILabel?
@@ -36,12 +33,12 @@ final class TrackersViewController: UIViewController {
         let label = UILabel()
         let style = Fonts.YPRegular12
         label.attributedText = NSAttributedString(
-                        string: stubLabelIdentifier,
-                        attributes: [
-                            .font: style.font,
-                            .foregroundColor: style.color
-                        ]
-                    )
+            string: LocalizedStrings.stubLabel,
+            attributes: [
+                .font: style.font,
+                .foregroundColor: style.color
+            ]
+        )
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
@@ -60,7 +57,7 @@ final class TrackersViewController: UIViewController {
             
             stubLabel.topAnchor.constraint(equalTo: stubImage.bottomAnchor, constant: 8),
             stubLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor)
-            ])
+        ])
         return view
     }()
     
@@ -85,7 +82,7 @@ final class TrackersViewController: UIViewController {
         NSLayoutConstraint.activate([
             stubContainer.centerYAnchor.constraint(equalTo: view.centerYAnchor),
             stubContainer.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            ])
+        ])
     }
     
     // Метод спрячет заглушку
@@ -111,7 +108,7 @@ final class TrackersViewController: UIViewController {
     
     // NavigatorBar. Настраиваем большой заголовок
     private func setupLargeTitle() {
-        navigationItem.title = trackerTitleLabelIdentifier
+        navigationItem.title = LocalizedStrings.trackersTitle
         navigationController?.navigationBar.prefersLargeTitles = true
         navigationItem.largeTitleDisplayMode = .always
     }
@@ -121,7 +118,6 @@ final class TrackersViewController: UIViewController {
     @objc private func didTapAddTrackerButton() {
         // TODO
         hideStub()
-        print("Привет")
     }
     
     
