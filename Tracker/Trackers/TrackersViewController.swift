@@ -7,17 +7,9 @@ final class TrackersViewController: UIViewController {
     // MARK: - Private Properties
     
     private let stubImageIdentifier = "stubImage"
+        
     
-    private var addTrackerImageView: UIImageView?
-    private var dateLabel: UILabel?
-    
-    private lazy var dateFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "dd.MM.yy"
-        //formatter.timeStyle = .none
-        return formatter
-    }()
-    
+    // MARK: - private Lazy Properties
     
     // переменная хранит изображение-заглушку
     private lazy var stubImage: UIImageView = {
@@ -96,7 +88,7 @@ final class TrackersViewController: UIViewController {
         setupLargeTitle()
     }
     
-    // Настраиваем кнопку + в НавигаторБаре
+    // Настраиваем кнопку + в NavigationBar
     private func setupButtonPlus() {
         navigationItem.leftBarButtonItem = UIBarButtonItem(
             image: UIImage(systemName: "plus"),
@@ -116,8 +108,10 @@ final class TrackersViewController: UIViewController {
     
     
     @objc private func didTapAddTrackerButton() {
-        // TODO
+        // Временне ставим сюда метод
         hideStub()
+        
+        // TODO
     }
     
     
