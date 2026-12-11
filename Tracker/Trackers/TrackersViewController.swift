@@ -82,10 +82,13 @@ final class TrackersViewController: UIViewController {
         stubContainer.isHidden = true
     }
     
+    // MARK: - UINavigationBar Private Methods
+    
     // Сборка UINavigationBar
     private func setupUINavigationBar() {
         setupButtonPlus()
         setupLargeTitle()
+        setupSearchController()
     }
     
     // Настраиваем кнопку + в NavigationBar
@@ -105,6 +108,14 @@ final class TrackersViewController: UIViewController {
         navigationItem.largeTitleDisplayMode = .always
     }
     
+    // NavigatorBar SearchController
+    private func setupSearchController() {
+        let searchController = UISearchController(searchResultsController: nil)
+        searchController.searchBar.placeholder = "Поиск"
+        searchController.obscuresBackgroundDuringPresentation = false
+        navigationItem.searchController = searchController
+        navigationItem.hidesSearchBarWhenScrolling = false
+    }
     
     
     @objc private func didTapAddTrackerButton() {
@@ -117,6 +128,6 @@ final class TrackersViewController: UIViewController {
     
 }
 
-#Preview {
-    TrackersViewController()
-}
+//#Preview {
+//    TrackersViewController()
+//}
