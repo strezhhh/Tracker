@@ -7,7 +7,12 @@ final class TrackersViewController: UIViewController {
     // MARK: - Private Properties
     
     private let stubImageIdentifier = "stubImage"
-        
+    
+    // Список категорий и вложенных в них трекеров
+    var categories: [TrackerCategory]
+    
+    // Трекеры выполненные на выбранную дату
+    var completedTrackers: [TrackerRecord]
     
     // MARK: - private Lazy Properties
     
@@ -89,7 +94,27 @@ final class TrackersViewController: UIViewController {
         setupButtonPlus()
         setupLargeTitle()
         setupSearchController()
+        addCollection()
+        
     }
+    
+    // тестовое задание Добавить коллекцию
+    private func addCollection() {
+        let collectionView = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())
+        collectionView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(collectionView)
+        NSLayoutConstraint.activate([
+            collectionView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            collectionView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+        ])
+        collectionView.dataSource = self
+        collectionView.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "cell")
+    }
+    
+
+    
     
     // Настраиваем кнопку + в NavigationBar
     private func setupButtonPlus() {
@@ -127,6 +152,20 @@ final class TrackersViewController: UIViewController {
     
     
 }
+
+extension TrackersViewController: UICollectionViewDataSource {
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        32
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath)
+        cell.backgroundColor = .ypColorSelection1
+        return cell
+    }
+}
+
+
 
 //#Preview {
 //    TrackersViewController()
