@@ -9,12 +9,28 @@ final class TrackersViewController: UIViewController {
     private let stubImageIdentifier = "stubImage"
     
     // Список категорий и вложенных в них трекеров
-    var categories: [TrackerCategory]
+    var categories: [TrackerCategory]?
     
     // Трекеры выполненные на выбранную дату
-    var completedTrackers: [TrackerRecord]
+    var completedTrackers: [TrackerRecord]?
     
     // MARK: - private Lazy Properties
+    
+    // переменная хранит датапикер
+    private lazy var datePicker: UIDatePicker = {
+        let datePicker = UIDatePicker()
+        datePicker.datePickerMode = .date
+        datePicker.preferredDatePickerStyle = .compact
+        let currentDate = Date()
+        let calendar = Calendar.current
+        let minDate = calendar.date(byAdding: .year, value: 0, to: currentDate)
+        let maxDate = calendar.date(byAdding: .year, value: 10, to: currentDate)
+        datePicker.minimumDate = minDate
+        datePicker.maximumDate = maxDate
+        datePicker.addTarget(self, action: #selector(datePickerValueChanged(_:)), for: .valueChanged)
+        datePicker.translatesAutoresizingMaskIntoConstraints = false
+        return datePicker
+    }()
     
     // переменная хранит изображение-заглушку
     private lazy var stubImage: UIImageView = {
@@ -95,6 +111,7 @@ final class TrackersViewController: UIViewController {
         setupLargeTitle()
         setupSearchController()
         addCollection()
+        setupDatePicker()
         
     }
     
@@ -114,7 +131,15 @@ final class TrackersViewController: UIViewController {
     }
     
 
-    
+    // Добавляем DatePicker в NavigationBar
+    private func setupDatePicker() {
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            customView: datePicker
+        )
+        NSLayoutConstraint.activate([
+            datePicker.widthAnchor.constraint(equalToConstant: 100),
+        ])
+    }
     
     // Настраиваем кнопку + в NavigationBar
     private func setupButtonPlus() {
@@ -142,12 +167,22 @@ final class TrackersViewController: UIViewController {
         navigationItem.hidesSearchBarWhenScrolling = false
     }
     
-    
+    // Обработчик кнопки "Добавить трекер"
     @objc private func didTapAddTrackerButton() {
         // Временне ставим сюда метод
         hideStub()
         
         // TODO
+    }
+    
+    // Обработчик выбора даты
+    @objc func datePickerValueChanged(_ sender: UIDatePicker) {
+        let selectedDate = sender.date
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "dd.MM.yyyy" // Формат даты
+        let formattedDate = dateFormatter.string(from: selectedDate)
+        // Временне ставим сюда метод
+        print("Выбранная дата: \(formattedDate)")
     }
     
     
