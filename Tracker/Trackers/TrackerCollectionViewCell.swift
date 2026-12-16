@@ -39,7 +39,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
     
     private var schedule: [UInt]?
     
-    private var daysLabel: UILabel = {
+    private var countDaysLabel: UILabel = {
         let label = UILabel()
         label.textColor = .ypBlack
         label.font = Fonts.YPRegular12.font
@@ -51,8 +51,6 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
     
     private lazy var doneButton: UIButton = {
         let button = UIButton()
-        let image = UIImage(systemName: "plus")
-        button.setImage(image, for: .normal)
         button.tintColor = .ypWhite
         button.layer.cornerRadius = 17
         button.addTarget(self, action: #selector(didTapDoneButton), for: .touchUpInside)
@@ -70,10 +68,6 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         fatalError("init(coder:) has not been implemented")
     }
     
-    func setupDays(with days: String) {
-        self.daysLabel.text = days
-    }
-    
     func setupTracker(with tracker: Tracker) {
         self.tracker = tracker
         nameLabel.text = tracker.name
@@ -85,15 +79,62 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
     
     // Обработчик нажатия на кнопку + в ячейке
     @objc private func didTapDoneButton() {
-        isDone.toggle()
-        setupDoneButton(isDone: isDone)
+        //setupDoneButton(isDone: isDone)
         guard let tracker = self.tracker else { return }
         closureDidTapDoneButton?(tracker.id)
     }
     
+    // метод обновляет лейбл дней
+    func setupCountDaysLabel(count: Int) {
+        let word = changeWordDay(for: count)
+        countDaysLabel.text = "\(count) \(word)"
+    }
+    
+    // приватный метод определит склонение день/дня/дней
+    private func changeWordDay(for number: Int) -> String {
+        let twoNumbers = number % 100
+        switch twoNumbers {
+        case 11, 12, 13, 14:
+            return "дней"
+        default:
+            let oneNumber = number % 10
+            switch oneNumber {
+            case 0, 5, 6, 7, 8, 9:
+                return "дней"
+            case 1:
+                return "день"
+            default:
+                return "дня"
+            }
+        }
+        
+//        let number = number % 10
+//        switch number {
+//        case 0, 5, 6, 7, 8, 9:
+//            return "дней"
+//        case 1:
+//            let numbers = number % 100
+//            switch numbers {
+//            case 11, 12, 13, 14:
+//                return "дней"
+//            default:
+//                return "день"
+//            }
+//        case 2, 3, 4:
+//            let numbers = count % 100
+//            switch numbers {
+//            case 12, 13, 14:
+//                return "дней"
+//            default:
+//                return "дня"
+//            }
+//        }
+    
+    }
+    
+    // метод меняет изображение ячейки согласно присланному значению
     func setupDoneButton(isDone: Bool) {
         let imageName = isDone ? "checkmark" : "plus"
-        let image = UIImage(systemName: imageName)
         doneButton.setImage(UIImage(systemName: imageName), for: .normal)
         doneButton.backgroundColor = tracker?.color?.withAlphaComponent(
             isDone ? (0.3) : 1
@@ -101,15 +142,12 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
     }
     
     
-
-    
-    
     // добавляем элементы в ячейку
     private func setupAddSubviews() {
         contentView.addSubview(trackerColorView)
         contentView.addSubview(nameLabel)
         contentView.addSubview(emojiButton)
-        contentView.addSubview(daysLabel)
+        contentView.addSubview(countDaysLabel)
         contentView.addSubview(doneButton)
     }
 
@@ -130,11 +168,11 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
             emojiButton.widthAnchor.constraint(equalToConstant: 24),
             emojiButton.heightAnchor.constraint(equalToConstant: 24),
             
-            daysLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 12),
-            daysLabel.topAnchor.constraint(equalTo: trackerColorView.bottomAnchor, constant: 16),
+            countDaysLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 12),
+            countDaysLabel.topAnchor.constraint(equalTo: trackerColorView.bottomAnchor, constant: 16),
             
             doneButton.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -12),
-            doneButton.centerYAnchor.constraint(equalTo: daysLabel.centerYAnchor),
+            doneButton.centerYAnchor.constraint(equalTo: countDaysLabel.centerYAnchor),
             doneButton.widthAnchor.constraint(equalToConstant: 34),
             doneButton.heightAnchor.constraint(equalToConstant: 34),
         ])

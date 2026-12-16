@@ -22,15 +22,26 @@ final class TrackersViewController: UIViewController {
             Applogger.error("Self пустой")
             return
         }
-        if let index = trackerRecords.firstIndex(where: { $0.id == trackerID } ) {
+        let selectedDate = Calendar.current.startOfDay(for: datePicker.date)
+        
+        // проверим есть ли запись с текущим trackerId и выбранной датой
+        if let index = trackerRecords.firstIndex(where: {
+            $0.id == trackerID &&
+            Calendar.current.isDate($0.date, inSameDayAs: selectedDate)
+        } ) {
+            // если есть удалим запись
             trackerRecords.remove(at: index)
         } else {
-            
+            // если нет, то сформируем модель и внесем запись
             let record = TrackerRecord(
                 id: trackerID,
-                date: Date().short
+                date: selectedDate
             )
-            self.trackerRecords.append(record)
+            trackerRecords.append(record)
+        }
+        if let index = visibleTrackers.firstIndex(where: { $0.id == trackerID }) {
+            let indexPath = IndexPath(row: index, section: 0)
+            collectionView.reloadItems(at: [indexPath])
         }
     }
     
@@ -39,90 +50,90 @@ final class TrackersViewController: UIViewController {
     
     // Массив трекеров (на время разработки моковый массив)
     private var trackers: [Tracker] = [
-        Tracker(
-            id: 1,
-            name: "Постирать форму и заправить кровать",
-            color: .ypColorSelection1,
-            emoji: EmojiCollection.emojis[3],
-            schedule: nil,
-        ),
-        Tracker(
-            id: 2,
-            name: "Пробежать 5 км",
-            color: .ypColorSelection3,
-            emoji: EmojiCollection.emojis[2],
-            schedule: [2],
-        ),
-        Tracker(
-            id: 3,
-            name: "Доделать спринт",
-            color: .ypColorSelection4,
-            emoji: EmojiCollection.emojis[5],
-            schedule: [2],
-        ),
-        Tracker(
-            id: 4,
-            name: "Пробежать 5 км",
-            color: .ypColorSelection3,
-            emoji: EmojiCollection.emojis[4],
-            schedule: [3],
-        ),
-        Tracker(
-            id: 5,
-            name: "Пробежать 5 км",
-            color: .ypColorSelection3,
-            emoji: EmojiCollection.emojis[5],
-            schedule: [4],
-        ),
-        Tracker(
-            id: 6,
-            name: "Пробежать 5 км",
-            color: .ypColorSelection3,
-            emoji: EmojiCollection.emojis[6],
-            schedule: [5],
-        ),
-        Tracker(
-            id: 7,
-            name: "Пробежать 5 км",
-            color: .ypColorSelection3,
-            emoji: EmojiCollection.emojis[7],
-            schedule: [6],
-        ),
-        Tracker(
-            id: 8,
-            name: "Пробежать 5 км",
-            color: .ypColorSelection3,
-            emoji: EmojiCollection.emojis[8],
-            schedule: [7],
-        ),
-        Tracker(
-            id: 9,
-            name: "Пробежать 5 км",
-            color: .ypColorSelection8,
-            emoji: EmojiCollection.emojis[9],
-            schedule: [7, 2],
-        ),
-        Tracker(
-            id: 10,
-            name: "Пробежать 5 км",
-            color: .ypColorSelection5,
-            emoji: EmojiCollection.emojis[10],
-            schedule: [3, 4],
-        ),
-        Tracker(
-            id: 11,
-            name: "Пробежать 5 км",
-            color: .ypColorSelection8,
-            emoji: EmojiCollection.emojis[10],
-            schedule: [5, 6],
-        ),
-        Tracker(
-            id: 12,
-            name: "Пробежать 10 км",
-            color: .ypColorSelection6,
-            emoji: EmojiCollection.emojis[11],
-            schedule: [4],
-        ),
+                Tracker(
+                    id: 1,
+                    name: "Постирать форму и заправить кровать",
+                    color: .ypColorSelection1,
+                    emoji: EmojiCollection.emojis[3],
+                    schedule: nil,
+                ),
+//        Tracker(
+//            id: 2,
+//            name: "Пробежать 5 км",
+//            color: .ypColorSelection3,
+//            emoji: EmojiCollection.emojis[2],
+//            schedule: [2],
+//        ),
+//        Tracker(
+//            id: 3,
+//            name: "Доделать спринт",
+//            color: .ypColorSelection4,
+//            emoji: EmojiCollection.emojis[5],
+//            schedule: [2],
+//        ),
+//        Tracker(
+//            id: 4,
+//            name: "Пробежать 5 км",
+//            color: .ypColorSelection3,
+//            emoji: EmojiCollection.emojis[4],
+//            schedule: [3],
+//        ),
+//        Tracker(
+//            id: 5,
+//            name: "Пробежать 5 км",
+//            color: .ypColorSelection3,
+//            emoji: EmojiCollection.emojis[5],
+//            schedule: [4],
+//        ),
+//        Tracker(
+//            id: 6,
+//            name: "Пробежать 5 км",
+//            color: .ypColorSelection3,
+//            emoji: EmojiCollection.emojis[6],
+//            schedule: [5],
+//        ),
+//        Tracker(
+//            id: 7,
+//            name: "Пробежать 5 км",
+//            color: .ypColorSelection3,
+//            emoji: EmojiCollection.emojis[7],
+//            schedule: [6],
+//        ),
+//                Tracker(
+//                    id: 8,
+//                    name: "Пробежать 5 км",
+//                    color: .ypColorSelection3,
+//                    emoji: EmojiCollection.emojis[8],
+//                    schedule: [7],
+//                ),
+//                Tracker(
+//                    id: 9,
+//                    name: "Пробежать 5 км",
+//                    color: .ypColorSelection8,
+//                    emoji: EmojiCollection.emojis[9],
+//                    schedule: [7, 2],
+//                ),
+//                Tracker(
+//                    id: 10,
+//                    name: "Пробежать 5 км",
+//                    color: .ypColorSelection5,
+//                    emoji: EmojiCollection.emojis[10],
+//                    schedule: [3, 4],
+//                ),
+//                Tracker(
+//                    id: 11,
+//                    name: "Пробежать 5 км",
+//                    color: .ypColorSelection8,
+//                    emoji: EmojiCollection.emojis[10],
+//                    schedule: [5, 6],
+//                ),
+//                Tracker(
+//                    id: 12,
+//                    name: "Пробежать 10 км",
+//                    color: .ypColorSelection6,
+//                    emoji: EmojiCollection.emojis[11],
+//                    schedule: [4],
+//                ),
     ]
     
     // Массив записей
@@ -306,7 +317,7 @@ final class TrackersViewController: UIViewController {
     // TODO
     // Обработчик кнопки "Добавить трекер"
     @objc private func didTapAddTrackerButton() {
-        // TODO Временне ставим сюда метод
+        // Нужна реализация
     }
     
     // TODO
@@ -345,14 +356,22 @@ extension TrackersViewController: UICollectionViewDataSource {
         let tracker = visibleTrackers[indexPath.row]
         cell.setupTracker(with: tracker)
         
-        // TODO исправить счетчик
-        cell.setupDays(with: "0 дней")
-        
         // Передаем кложуру в ячейку
         cell.closureDidTapDoneButton = forDoneButtonTapped
         
+        // сразу пересчитаем количество таких записей (дней)
+        let countDays = trackerRecords.count { record in
+            record.id == tracker.id
+        }
+        // и передадим в лейбл ячейки
+        cell.setupCountDaysLabel(count: countDays)
+        
+        
         // нужно высчитать isDone для ячейки
-        let isDone =
+        let isDone = trackerRecords.contains { record in
+            record.id == tracker.id &&
+            Calendar.current.isDate(record.date, inSameDayAs: datePicker.date)
+        }
         cell.setupDoneButton(isDone: isDone)
         return cell
     }
