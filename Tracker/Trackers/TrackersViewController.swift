@@ -1,6 +1,6 @@
 
 import UIKit
-
+import Logging
 
 final class TrackersViewController: UIViewController {
     
@@ -8,11 +8,128 @@ final class TrackersViewController: UIViewController {
     
     private let stubImageIdentifier = "stubImage"
     
-    // Список категорий и вложенных в них трекеров
-    var categories: [TrackerCategory]?
+    private lazy var dateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .long
+        formatter.timeStyle = .none
+        formatter.locale = Locale(identifier: "ru_RU")
+        return formatter
+    }()
     
-    // Трекеры выполненные на выбранную дату
-    var completedTrackers: [TrackerRecord]?
+    // Кложура для метода нажатия кнопки + в ячейке
+    private lazy var forDoneButtonTapped: ((UInt) -> Void) = { [weak self] trackerID in
+        guard let self else {
+            Applogger.error("Self пустой")
+            return
+        }
+        if let index = trackerRecords.firstIndex(where: { $0.id == trackerID } ) {
+            trackerRecords.remove(at: index)
+        } else {
+            
+            let record = TrackerRecord(
+                id: trackerID,
+                date: Date().short
+            )
+            self.trackerRecords.append(record)
+        }
+    }
+    
+    // Список категорий и вложенных в них трекеров
+    private var categories: [TrackerCategory]?
+    
+    // Массив трекеров (на время разработки моковый массив)
+    private var trackers: [Tracker] = [
+        Tracker(
+            id: 1,
+            name: "Постирать форму и заправить кровать",
+            color: .ypColorSelection1,
+            emoji: EmojiCollection.emojis[3],
+            schedule: nil,
+        ),
+        Tracker(
+            id: 2,
+            name: "Пробежать 5 км",
+            color: .ypColorSelection3,
+            emoji: EmojiCollection.emojis[2],
+            schedule: [2],
+        ),
+        Tracker(
+            id: 3,
+            name: "Доделать спринт",
+            color: .ypColorSelection4,
+            emoji: EmojiCollection.emojis[5],
+            schedule: [2],
+        ),
+        Tracker(
+            id: 4,
+            name: "Пробежать 5 км",
+            color: .ypColorSelection3,
+            emoji: EmojiCollection.emojis[4],
+            schedule: [3],
+        ),
+        Tracker(
+            id: 5,
+            name: "Пробежать 5 км",
+            color: .ypColorSelection3,
+            emoji: EmojiCollection.emojis[5],
+            schedule: [4],
+        ),
+        Tracker(
+            id: 6,
+            name: "Пробежать 5 км",
+            color: .ypColorSelection3,
+            emoji: EmojiCollection.emojis[6],
+            schedule: [5],
+        ),
+        Tracker(
+            id: 7,
+            name: "Пробежать 5 км",
+            color: .ypColorSelection3,
+            emoji: EmojiCollection.emojis[7],
+            schedule: [6],
+        ),
+        Tracker(
+            id: 8,
+            name: "Пробежать 5 км",
+            color: .ypColorSelection3,
+            emoji: EmojiCollection.emojis[8],
+            schedule: [7],
+        ),
+        Tracker(
+            id: 9,
+            name: "Пробежать 5 км",
+            color: .ypColorSelection8,
+            emoji: EmojiCollection.emojis[9],
+            schedule: [7, 2],
+        ),
+        Tracker(
+            id: 10,
+            name: "Пробежать 5 км",
+            color: .ypColorSelection5,
+            emoji: EmojiCollection.emojis[10],
+            schedule: [3, 4],
+        ),
+        Tracker(
+            id: 11,
+            name: "Пробежать 5 км",
+            color: .ypColorSelection8,
+            emoji: EmojiCollection.emojis[10],
+            schedule: [5, 6],
+        ),
+        Tracker(
+            id: 12,
+            name: "Пробежать 10 км",
+            color: .ypColorSelection6,
+            emoji: EmojiCollection.emojis[11],
+            schedule: [4],
+        ),
+    ]
+    
+    // Массив записей
+    private var trackerRecords: [TrackerRecord] = []
+    
+    // Отсортированный массив видимых трекеров на выбранный день
+    private var visibleTrackers: [Tracker] = []
     
     // MARK: - private Lazy Properties
     
@@ -23,7 +140,7 @@ final class TrackersViewController: UIViewController {
         datePicker.preferredDatePickerStyle = .compact
         let currentDate = Date()
         let calendar = Calendar.current
-        let minDate = calendar.date(byAdding: .year, value: 0, to: currentDate)
+        let minDate = calendar.date(byAdding: .year, value: -10, to: currentDate)
         let maxDate = calendar.date(byAdding: .year, value: 10, to: currentDate)
         datePicker.minimumDate = minDate
         datePicker.maximumDate = maxDate
@@ -74,12 +191,24 @@ final class TrackersViewController: UIViewController {
         return view
     }()
     
+    private lazy var collectionView: UICollectionView = {
+        let collectionView = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())
+        collectionView.translatesAutoresizingMaskIntoConstraints = false
+        collectionView.dataSource = self
+        collectionView.delegate = self
+        collectionView.register(TrackerCollectionViewCell.self, forCellWithReuseIdentifier: "cell")
+        
+        return collectionView
+    }()
+    
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUINavigationBar()
-        showStub()
         setupColorBackground()
+        setupStub()
+        setupVisibleTrackersFirstTime()
+        showHiddenStub()
     }
     
     // MARK: - Private Methods
@@ -89,8 +218,12 @@ final class TrackersViewController: UIViewController {
         view.backgroundColor = .ypWhite
     }
     
+    private func showHiddenStub() {
+        stubContainer.isHidden = visibleTrackers.isEmpty ? false : true
+    }
+    
     // Метод покажет заглушку
-    private func showStub() {
+    private func setupStub() {
         view.addSubview(stubContainer)
         NSLayoutConstraint.activate([
             stubContainer.centerYAnchor.constraint(equalTo: view.centerYAnchor),
@@ -98,10 +231,6 @@ final class TrackersViewController: UIViewController {
         ])
     }
     
-    // Метод спрячет заглушку
-    private func hideStub() {
-        stubContainer.isHidden = true
-    }
     
     // MARK: - UINavigationBar Private Methods
     
@@ -112,13 +241,10 @@ final class TrackersViewController: UIViewController {
         setupSearchController()
         addCollection()
         setupDatePicker()
-        
     }
     
     // тестовое задание Добавить коллекцию
     private func addCollection() {
-        let collectionView = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())
-        collectionView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(collectionView)
         NSLayoutConstraint.activate([
             collectionView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
@@ -126,11 +252,9 @@ final class TrackersViewController: UIViewController {
             collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
         ])
-        collectionView.dataSource = self
-        collectionView.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "cell")
     }
     
-
+    
     // Добавляем DatePicker в NavigationBar
     private func setupDatePicker() {
         navigationItem.rightBarButtonItem = UIBarButtonItem(
@@ -158,6 +282,18 @@ final class TrackersViewController: UIViewController {
         navigationItem.largeTitleDisplayMode = .always
     }
     
+    private func trackersForSelectedDate(_ date: Date) -> [Tracker] {
+        let weekday = Calendar.current.component(.weekday, from: date)
+        
+        return trackers.filter { tracker in
+            if let schedule = tracker.schedule {
+                return schedule.contains(UInt(weekday))
+            } else {
+                return true
+            }
+        }
+    }
+    
     // NavigatorBar SearchController
     private func setupSearchController() {
         let searchController = UISearchController(searchResultsController: nil)
@@ -167,39 +303,94 @@ final class TrackersViewController: UIViewController {
         navigationItem.hidesSearchBarWhenScrolling = false
     }
     
+    // TODO
     // Обработчик кнопки "Добавить трекер"
     @objc private func didTapAddTrackerButton() {
-        // Временне ставим сюда метод
-        hideStub()
-        
-        // TODO
+        // TODO Временне ставим сюда метод
     }
     
+    // TODO
     // Обработчик выбора даты
     @objc func datePickerValueChanged(_ sender: UIDatePicker) {
+        sender.resignFirstResponder()
         let selectedDate = sender.date
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "dd.MM.yyyy" // Формат даты
-        let formattedDate = dateFormatter.string(from: selectedDate)
-        // Временне ставим сюда метод
-        print("Выбранная дата: \(formattedDate)")
+        visibleTrackers = trackersForSelectedDate(selectedDate)
+        collectionView.reloadData()
+        showHiddenStub()
     }
     
+    private func setupVisibleTrackersFirstTime() {
+        let today = Calendar.current.startOfDay(for: Date())
+        visibleTrackers = trackersForSelectedDate(today)
+    }
     
 }
 
 extension TrackersViewController: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        32
+        print("Количество трекеров: \(trackers.count)")
+        return visibleTrackers.count
+        
     }
     
+    // создаем ячейку и задаем кложуру для обработки нажатия на doneButton
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath)
-        cell.backgroundColor = .ypColorSelection1
+        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as? TrackerCollectionViewCell else {
+            // TODO уведомление об ошибке
+            print("Что-то пошло не так")
+            return UICollectionViewCell()
+        }
+        print("Создаём ячейку")
+        
+        let tracker = visibleTrackers[indexPath.row]
+        cell.setupTracker(with: tracker)
+        
+        // TODO исправить счетчик
+        cell.setupDays(with: "0 дней")
+        
+        // Передаем кложуру в ячейку
+        cell.closureDidTapDoneButton = forDoneButtonTapped
+        
+        // нужно высчитать isDone для ячейки
+        let isDone =
+        cell.setupDoneButton(isDone: isDone)
         return cell
     }
 }
 
+extension TrackersViewController: UICollectionViewDelegateFlowLayout {
+    
+    // Зададим динамическую ширину и константу-высоту ячейки
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        let indent: CGFloat = 16
+        let interval: CGFloat = 9
+        let cellWidth = ( collectionView.bounds.width - indent * 2 - interval ) / 2
+        let cellHeight: CGFloat = 148
+        
+        return CGSize(width: cellWidth, height: cellHeight)
+    }
+    
+    // Зададим отступы между столбцами
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
+        return 9
+    }
+    
+    // Задаим отступы между ячейками в секции
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
+        0
+    }
+    
+    // Задаим отступы для секций
+    func collectionView(
+        _ collectionView: UICollectionView,
+        layout collectionViewLayout: UICollectionViewLayout,
+        insetForSectionAt section: Int
+    ) -> UIEdgeInsets {
+        UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
+    }
+    
+    
+}
 
 
 //#Preview {
