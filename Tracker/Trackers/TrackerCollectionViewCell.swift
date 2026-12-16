@@ -8,8 +8,6 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
     
     private var tracker: Tracker?
     
-   // private var isDone: Bool
-    
     private lazy var nameLabel: UILabel = {
         let label = UILabel()
         label.textColor = .ypWhite
@@ -95,40 +93,18 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         let twoNumbers = number % 100
         switch twoNumbers {
         case 11, 12, 13, 14:
-            return "дней"
+            return LocalizedStrings.wordDay5
         default:
             let oneNumber = number % 10
             switch oneNumber {
             case 0, 5, 6, 7, 8, 9:
-                return "дней"
+                return LocalizedStrings.wordDay5
             case 1:
-                return "день"
+                return LocalizedStrings.wordDay1
             default:
-                return "дня"
+                return LocalizedStrings.wordDay2
             }
         }
-        
-//        let number = number % 10
-//        switch number {
-//        case 0, 5, 6, 7, 8, 9:
-//            return "дней"
-//        case 1:
-//            let numbers = number % 100
-//            switch numbers {
-//            case 11, 12, 13, 14:
-//                return "дней"
-//            default:
-//                return "день"
-//            }
-//        case 2, 3, 4:
-//            let numbers = count % 100
-//            switch numbers {
-//            case 12, 13, 14:
-//                return "дней"
-//            default:
-//                return "дня"
-//            }
-//        }
     
     }
     
