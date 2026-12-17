@@ -5,6 +5,16 @@ import UIKit
 // Класс создания нового трекера
 final class CreateTrackerViewController: UIViewController {
     
+    // Лейбл с фразой "Новая привычка"
+    private lazy var titleNewTrackerLabel: UILabel = {
+        let label = UILabel()
+        label.text = LocalizedStrings.newTrackerLengthError
+        label.font = Fonts.YPRegular16.font
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.text = LocalizedStrings.newTrackerTitle
+        return label
+    }()
+    
     // Поле ввода названия трекера
     private lazy var nameNewTrackerField: UITextField = {
         let textField = PaddedTextField()
@@ -17,15 +27,211 @@ final class CreateTrackerViewController: UIViewController {
         return textField
     }()
     
+    // Лейбл с ошибкой о длине названия
     private lazy var titleLengthError: UILabel = {
         let label = UILabel()
         label.text = LocalizedStrings.newTrackerLengthError
         label.font = Fonts.YPRegular17.font
         label.textColor = .ypRed
         label.translatesAutoresizingMaskIntoConstraints = false
-        label.isHidden = true
         return label
     }()
+    
+    // Контейнер для поля названия и лейбла с ошибкой
+    private lazy var containerForName: UIView = {
+        let view = UIView()
+        //view.backgroundColor = .ypRed
+        view.addSubview(nameNewTrackerField)
+        view.addSubview(titleLengthError)
+        view.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            nameNewTrackerField.topAnchor.constraint(equalTo: view.topAnchor),
+            nameNewTrackerField.widthAnchor.constraint(equalTo: view.widthAnchor),
+            nameNewTrackerField.heightAnchor.constraint(equalToConstant: 75),
+            
+            titleLengthError.topAnchor.constraint(equalTo: nameNewTrackerField.bottomAnchor, constant: 8),
+            titleLengthError.centerXAnchor.constraint(equalTo: nameNewTrackerField.centerXAnchor),
+        ])
+        titleLengthError.isHidden = true
+        return view
+    }()
+    
+    // Будем обращаться к констреинту высоты контейнера для кнопок через свойство
+    private var containerForNameHeightConstraint: NSLayoutConstraint!
+    
+    // Кнопка Категории
+    private lazy var categoryButton: UIButton = {
+        let button = UIButton()
+        button.setTitle(LocalizedStrings.newTrackerButtonCategory, for: .normal)
+        button.contentHorizontalAlignment = .left
+        button.configuration = config
+        button.setTitleColor(.ypBlack, for: .normal)
+        button.setTitleColor(.ypGray, for: .highlighted)
+        button.titleLabel?.font = Fonts.YPRegular17.font
+        button.backgroundColor = .ypBackground
+        button.tintColor = .ypBlack
+        button.layer.masksToBounds = true
+        button.layer.cornerRadius = 16
+        button.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+        button.addTarget(self, action: #selector(didTapCategoryButton), for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
+
+    // Кнопка Расписание
+    private lazy var scheduleButton: UIButton = {
+        let button = UIButton()
+        button.setTitle(LocalizedStrings.newTrackerButtonSchedule, for: .normal)
+        button.contentHorizontalAlignment = .left
+        button.configuration = config
+        button.setTitleColor(.ypBlack, for: .normal)
+        button.setTitleColor(.ypGray, for: .highlighted)
+        button.titleLabel?.font = Fonts.YPRegular17.font
+        button.tintColor = .ypBlack
+        button.backgroundColor = .ypBackground
+        button.layer.masksToBounds = true
+        button.layer.cornerRadius = 16
+        button.layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
+        button.addTarget(self, action: #selector(didTapScheduleButton), for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
+    
+    // Конфиг для отступа текста в кнопке
+    private lazy var config: UIButton.Configuration = {
+        var config = UIButton.Configuration.plain()
+        config.contentInsets = NSDirectionalEdgeInsets(
+            top: 0,
+            leading: 16,
+            bottom: 0,
+            trailing: 0
+        )
+        config.titleAlignment = .leading
+        return config
+    }()
+    
+    // Линия разделителя между кнопками Категории и Расписание
+    private lazy var separatorLineView: UIView = {
+        let view = UIView()
+        view.backgroundColor = .ypGray
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
+    
+    private func makeCheckMarkImageView() -> UIImageView {
+        let imageView = UIImageView()
+        imageView.image = UIImage(named: "ChevronIcon")
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        return imageView
+    }
+    
+    // Контейнер для кнопок Категория и Расписание
+    private lazy var containerForCategoryScheduleButtons: UIView = {
+        let container = UIView()
+        let checkMarkCategory = makeCheckMarkImageView()
+        let checkMarkSchedule = makeCheckMarkImageView()
+        container.translatesAutoresizingMaskIntoConstraints = false
+        container.addSubview(categoryButton)
+        container.addSubview(scheduleButton)
+        container.addSubview(separatorLineView)
+        container.addSubview(checkMarkCategory)
+        container.addSubview(checkMarkSchedule)
+        container.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            categoryButton.topAnchor.constraint(equalTo: container.topAnchor),
+            categoryButton.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            categoryButton.widthAnchor.constraint(equalTo: container.widthAnchor),
+            categoryButton.heightAnchor.constraint(equalToConstant: 75),
+            
+            scheduleButton.topAnchor.constraint(equalTo: categoryButton.bottomAnchor),
+            scheduleButton.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            scheduleButton.widthAnchor.constraint(equalTo: container.widthAnchor),
+            scheduleButton.heightAnchor.constraint(equalToConstant: 75),
+            scheduleButton.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+            
+            separatorLineView.topAnchor.constraint(equalTo: categoryButton.bottomAnchor),
+            separatorLineView.centerXAnchor.constraint(equalTo: container.centerXAnchor),
+            separatorLineView.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
+            separatorLineView.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
+            separatorLineView.heightAnchor.constraint(equalToConstant: 1),
+            
+            checkMarkCategory.centerYAnchor.constraint(equalTo: categoryButton.centerYAnchor),
+            checkMarkCategory.widthAnchor.constraint(equalToConstant: 24),
+            checkMarkCategory.heightAnchor.constraint(equalToConstant: 24),
+            checkMarkCategory.trailingAnchor.constraint(equalTo: categoryButton.trailingAnchor, constant: -16),
+            
+            checkMarkSchedule.centerYAnchor.constraint(equalTo: scheduleButton.centerYAnchor),
+            checkMarkSchedule.widthAnchor.constraint(equalToConstant: 24),
+            checkMarkSchedule.heightAnchor.constraint(equalToConstant: 24),
+            checkMarkSchedule.trailingAnchor.constraint(equalTo: scheduleButton.trailingAnchor, constant: -16),
+
+        ])
+        return container
+    }()
+    
+    // Кнопка Отменить
+    private lazy var cancelButton: UIButton = {
+        let button = UIButton()
+        button.setTitle(LocalizedStrings.newTrackerButtonCancel, for: .normal)
+        button.contentHorizontalAlignment = .center
+        button.setTitleColor(.ypRed, for: .normal)
+        button.setTitleColor(.ypGray, for: .highlighted)
+        button.titleLabel?.font = Fonts.YPRegular16.font
+        button.backgroundColor = .ypWhite
+        button.layer.masksToBounds = true
+        button.layer.borderWidth = 1
+        button.layer.borderColor = UIColor.ypRed.cgColor
+        button.layer.cornerRadius = 16
+        button.addTarget(self, action: #selector(didTapCancelButton), for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
+    
+    
+    // Кнопка Создать
+    private lazy var createButton: UIButton = {
+        let button = UIButton()
+        button.setTitle(LocalizedStrings.newTrackerButtonCreate, for: .normal)
+        button.contentHorizontalAlignment = .center
+        button.setTitleColor(.ypWhite, for: .normal)
+        button.setTitleColor(.ypLightGray, for: .highlighted)
+        button.titleLabel?.font = Fonts.YPRegular16.font
+        button.backgroundColor = .ypGray
+        button.layer.masksToBounds = true
+        button.layer.cornerRadius = 16
+        button.addTarget(self, action: #selector(didTapCreateButton), for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
+    
+    // Контейнер для кнопок Отменить и Создать
+    private lazy var containerForCancelAndCreateButtons: UIView = {
+        let container = UIView()
+        container.translatesAutoresizingMaskIntoConstraints = false
+        container.addSubview(cancelButton)
+        container.addSubview(createButton)
+        container.translatesAutoresizingMaskIntoConstraints = false
+        
+        let indent: CGFloat = 16
+        let interval: CGFloat = 9
+        let width = ( view.bounds.width - indent * 2 - interval ) / 2
+        NSLayoutConstraint.activate([
+            cancelButton.topAnchor.constraint(equalTo: container.topAnchor),
+            cancelButton.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            cancelButton.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+            cancelButton.widthAnchor.constraint(equalToConstant: width),
+            
+            
+            createButton.topAnchor.constraint(equalTo: container.topAnchor),
+            createButton.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            createButton.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+            createButton.widthAnchor.constraint(equalToConstant: width),
+            
+        ])
+        return container
+    }()
+    
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -37,32 +243,95 @@ final class CreateTrackerViewController: UIViewController {
     
     // добавляем элементы в view
     private func setupAddSubviews() {
-        view.addSubview(nameNewTrackerField)
-        view.addSubview(titleLengthError)
-        //        view.addSubview(emojiButton)
-        //        view.addSubview(countDaysLabel)
-        //        view.addSubview(doneButton)
+        view.addSubview(titleNewTrackerLabel)
+        view.addSubview(containerForName)
+        view.addSubview(containerForCategoryScheduleButtons)
+        view.addSubview(containerForCancelAndCreateButtons)
     }
     
+    // Меняем высоту контейнера для названия трекера на 113
+    private func setupContainerForNameHeightConstraint113() {
+            containerForNameHeightConstraint.constant = 113
+            titleLengthError.isHidden = false
+            self.view.layoutIfNeeded()
+    }
+    
+    // Меняем высоту контейнера для названия трекера на 99
+    private func setupContainerForNameHeightConstraint99() {
+            containerForNameHeightConstraint.constant = 99
+            titleLengthError.isHidden = true
+            self.view.layoutIfNeeded()
+    }
+
+    
     private func setupConstraints() {
+        containerForNameHeightConstraint = containerForName.heightAnchor.constraint(equalToConstant: 99)
         NSLayoutConstraint.activate([
-            nameNewTrackerField.topAnchor.constraint(equalTo: view.topAnchor, constant: 80),
-            nameNewTrackerField.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-            nameNewTrackerField.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
-            nameNewTrackerField.heightAnchor.constraint(equalToConstant: 75),
+            titleNewTrackerLabel.topAnchor.constraint(equalTo: view.topAnchor, constant: 24),
+            titleNewTrackerLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             
-            titleLengthError.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            titleLengthError.topAnchor.constraint(equalTo: nameNewTrackerField.bottomAnchor, constant: 8)
+            containerForName.topAnchor.constraint(equalTo: view.topAnchor, constant: 80),
+            containerForName.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            containerForName.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            containerForNameHeightConstraint,
+            
+            containerForCategoryScheduleButtons.topAnchor.constraint(equalTo: containerForName.bottomAnchor, constant: 0),
+            containerForCategoryScheduleButtons.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            containerForCategoryScheduleButtons.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            
+            containerForCancelAndCreateButtons.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            containerForCancelAndCreateButtons.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            containerForCancelAndCreateButtons.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            containerForCancelAndCreateButtons.heightAnchor.constraint(equalToConstant: 60),
+
+            
         ])
     }
     
+    
+    private func setupBottomButtonConstraints() {
+        NSLayoutConstraint.activate([
+            titleNewTrackerLabel.topAnchor.constraint(equalTo: view.topAnchor, constant: 24),
+            titleNewTrackerLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            
+            containerForName.topAnchor.constraint(equalTo: view.topAnchor, constant: 80),
+            containerForName.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            containerForName.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            containerForNameHeightConstraint,
+            
+            containerForCategoryScheduleButtons.topAnchor.constraint(equalTo: containerForName.bottomAnchor, constant: 0),
+            containerForCategoryScheduleButtons.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            containerForCategoryScheduleButtons.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+        ])
+    }
     
     private func setupColorBackground() {
         view.backgroundColor = .ypWhite
     }
     
-    private func setupNameNewTrackerField () {
-        
+    
+    @objc private func didTapCategoryButton() {
+        print("category")
+    }
+    
+    @objc private func didTapScheduleButton() {
+        print("schedule")
+    }
+    
+    
+    @objc private func didTapCancelButton() {
+        print("Cancel")
+    }
+    
+    @objc private func didTapCreateButton() {
+        print("create")
+    }
+    
+    
+    // Метод уберет клавиатуру по нажатию на Enter
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        return true
     }
     
 }
@@ -87,17 +356,17 @@ extension CreateTrackerViewController: UITextFieldDelegate {
         )
         
         if updatedText.count >= 38 {
-            titleLengthError.isHidden = false
+            setupContainerForNameHeightConstraint113()
             return false
         } else {
-            titleLengthError.isHidden = true
+            setupContainerForNameHeightConstraint99()
             return true
         }
     }
     
     // Метод обрабатывающий нажатие крестика в поле UITextField
     func textFieldShouldClear(_ textField: UITextField) -> Bool {
-        titleLengthError.isHidden = true
+        setupContainerForNameHeightConstraint99()
         return true
     }
 }
