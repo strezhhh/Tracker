@@ -11,7 +11,7 @@ enum LocalizedStrings {
     static let wordDay1 = String(localized: "wordDay.1")
     static let wordDay2 = String(localized: "wordDay.2")
     static let wordDay5 = String(localized: "wordDay.5")
-//    static let  = String(localized: "")
+    static let newTrackerLengthError = String(localized: "newTracker.lengthError")
 //    static let  = String(localized: "")
 //    static let  = String(localized: "")
 //    static let  = String(localized: "")

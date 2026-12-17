@@ -12,6 +12,17 @@
         }
       }
     },
+    "newTracker.lengthError" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ограничение 38 символов "
+          }
+        }
+      }
+    },
     "newTracker.schedule" : {
       "extractionState" : "manual",
       "localizations" : {
