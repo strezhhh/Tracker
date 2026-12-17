@@ -1,13 +1,46 @@
 {
   "sourceLanguage" : "ru",
   "strings" : {
-    "newTracker.category" : {
+    "newTracker.buttonCancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить"
+          }
+        }
+      }
+    },
+    "newTracker.buttonCategory" : {
       "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Категория"
+          }
+        }
+      }
+    },
+    "newTracker.buttonCreate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать"
+          }
+        }
+      }
+    },
+    "newTracker.buttonSchedule" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расписание"
           }
         }
       }
@@ -19,17 +52,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ограничение 38 символов "
-          }
-        }
-      }
-    },
-    "newTracker.schedule" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Расписание"
           }
         }
       }
