@@ -68,6 +68,9 @@
       }
     },
     "newTracker.title" : {
+
+    },
+    "newTracker.Title" : {
       "extractionState" : "manual",
       "localizations" : {
         "ru" : {
@@ -77,6 +80,132 @@
           }
         }
       }
+    },
+    "schedule.Friday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пятница"
+          }
+        }
+      }
+    },
+    "Schedule.Friday" : {
+
+    },
+    "schedule.Monday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Понедельник"
+          }
+        }
+      }
+    },
+    "Schedule.Monday" : {
+
+    },
+    "schedule.Saturday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Суббота"
+          }
+        }
+      }
+    },
+    "Schedule.Saturday" : {
+
+    },
+    "schedule.Success" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
+          }
+        }
+      }
+    },
+    "Schedule.Success" : {
+
+    },
+    "schedule.Sunday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Воскресенье"
+          }
+        }
+      }
+    },
+    "Schedule.Sunday" : {
+
+    },
+    "schedule.Thursday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Четверг"
+          }
+        }
+      }
+    },
+    "Schedule.Thursday" : {
+
+    },
+    "schedule.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расписание"
+          }
+        }
+      }
+    },
+    "Schedule.Title" : {
+
+    },
+    "schedule.Tuesday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вторник"
+          }
+        }
+      }
+    },
+    "Schedule.Tuesday" : {
+
+    },
+    "schedule.Wednesday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Среда"
+          }
+        }
+      }
+    },
+    "Schedule.Wednesday" : {
+
     },
     "stub.label" : {
       "extractionState" : "manual",
