@@ -7,15 +7,7 @@ final class TrackersViewController: UIViewController {
     // MARK: - Private Properties
     
     private let stubImageIdentifier = "stubImage"
-    
-    private lazy var dateFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .long
-        formatter.timeStyle = .none
-        formatter.locale = Locale(identifier: "ru_RU")
-        return formatter
-    }()
-    
+        
     // Кложура для метода нажатия кнопки + в ячейке
     private lazy var forDoneButtonTapped: ((UInt) -> Void) = { [weak self] trackerID in
         guard let self else {
@@ -202,6 +194,7 @@ final class TrackersViewController: UIViewController {
         return view
     }()
     
+    // переменная хранит коллекцию
     private lazy var collectionView: UICollectionView = {
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())
         collectionView.translatesAutoresizingMaskIntoConstraints = false
@@ -265,7 +258,6 @@ final class TrackersViewController: UIViewController {
         ])
     }
     
-    
     // Добавляем DatePicker в NavigationBar
     private func setupDatePicker() {
         navigationItem.rightBarButtonItem = UIBarButtonItem(
@@ -293,9 +285,9 @@ final class TrackersViewController: UIViewController {
         navigationItem.largeTitleDisplayMode = .always
     }
     
+    // метод отфильтрует трекеры по видимости
     private func trackersForSelectedDate(_ date: Date) -> [Tracker] {
         let weekday = Calendar.current.component(.weekday, from: date)
-        
         return trackers.filter { tracker in
             if let schedule = tracker.schedule {
                 return schedule.contains(UInt(weekday))
@@ -314,13 +306,17 @@ final class TrackersViewController: UIViewController {
         navigationItem.hidesSearchBarWhenScrolling = false
     }
     
-    // TODO
-    // Обработчик кнопки "Добавить трекер"
-    @objc private func didTapAddTrackerButton() {
-        // Нужна реализация
+    // Метод подготовит модальное окно создания нового трекера
+    private func setupCreateTrackerViewController() {
+        let viewController = CreateTrackerViewController()
+        present(viewController, animated: true)
     }
     
-    // TODO
+    // Обработчик кнопки "Добавить трекер"
+    @objc private func didTapAddTrackerButton() {
+        setupCreateTrackerViewController()
+    }
+    
     // Обработчик выбора даты
     @objc func datePickerValueChanged(_ sender: UIDatePicker) {
         sender.resignFirstResponder()
