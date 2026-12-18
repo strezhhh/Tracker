@@ -1,17 +1,40 @@
 
 import UIKit
-
+import Logging
 
 // Класс создания нового трекера
 final class CreateTrackerViewController: UIViewController {
     
+    // Кложура для метода нажатия кнопки Готово в Расписании
+    private lazy var scheduleSuccessButtonTapped: (([WeekDay]) -> Void) = { [weak self] days in
+        guard let self else {
+            Applogger.error("Self пустой")
+            return
+        }
+        self.selectedDay = days
+    }
+    
+    // Кложура для метода нажатия кнопки "Создать"
+    var closureDidTapCreateButton: ((Tracker) -> Void)?
+
+    
+    // Переменная хранит название для нового трекера
+    private var nameNewTracker: String = ""
+        
+    // Пока тут заглушка для категорий
+    private var selectedCategory: Category = Category.important
+    
+    // Тут хранится расписание
+    private var selectedDay: [WeekDay] = []
+
+    private var newTracker: Tracker?
+        
     // Лейбл с фразой "Новая привычка"
     private lazy var titleNewTrackerLabel: UILabel = {
         let label = UILabel()
-        label.text = LocalizedStrings.newTrackerLengthError
+        label.text = LocalizedStrings.newTrackerTitle
         label.font = Fonts.YPRegular16.font
         label.translatesAutoresizingMaskIntoConstraints = false
-        label.text = LocalizedStrings.newTrackerTitle
         return label
     }()
     
@@ -22,6 +45,12 @@ final class CreateTrackerViewController: UIViewController {
         textField.backgroundColor = .ypBackground
         textField.placeholder = LocalizedStrings.newTrackerStubName
         textField.font = Fonts.YPRegular17.font
+        textField.addTarget(
+            self,
+            action: #selector(nameNewTrackerFieldDidChange),
+            for: .editingChanged
+        )
+
         textField.translatesAutoresizingMaskIntoConstraints = false
         textField.clearButtonMode = .whileEditing
         return textField
@@ -197,6 +226,7 @@ final class CreateTrackerViewController: UIViewController {
         button.setTitleColor(.ypLightGray, for: .highlighted)
         button.titleLabel?.font = Fonts.YPRegular16.font
         button.backgroundColor = .ypGray
+        button.isEnabled = false
         button.layer.masksToBounds = true
         button.layer.cornerRadius = 16
         button.addTarget(self, action: #selector(didTapCreateButton), for: .touchUpInside)
@@ -231,7 +261,14 @@ final class CreateTrackerViewController: UIViewController {
         return container
     }()
     
+    init(closureDidTapCreateButton:  @escaping ((Tracker) -> Void)) {
+        self.closureDidTapCreateButton = closureDidTapCreateButton
+        super.init(nibName: nil, bundle: nil)
+    }
     
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -283,25 +320,6 @@ final class CreateTrackerViewController: UIViewController {
             containerForCancelAndCreateButtons.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
             containerForCancelAndCreateButtons.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
             containerForCancelAndCreateButtons.heightAnchor.constraint(equalToConstant: 60),
-
-            
-        ])
-    }
-    
-    
-    private func setupBottomButtonConstraints() {
-        NSLayoutConstraint.activate([
-            titleNewTrackerLabel.topAnchor.constraint(equalTo: view.topAnchor, constant: 24),
-            titleNewTrackerLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            
-            containerForName.topAnchor.constraint(equalTo: view.topAnchor, constant: 80),
-            containerForName.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-            containerForName.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
-            containerForNameHeightConstraint,
-            
-            containerForCategoryScheduleButtons.topAnchor.constraint(equalTo: containerForName.bottomAnchor, constant: 0),
-            containerForCategoryScheduleButtons.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-            containerForCategoryScheduleButtons.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
         ])
     }
     
@@ -315,24 +333,64 @@ final class CreateTrackerViewController: UIViewController {
     }
     
     @objc private func didTapScheduleButton() {
+        setupScheduleViewController()
         print("schedule")
     }
     
+    // Метод подготовит модальное окно создания нового трекера
+    private func setupScheduleViewController() {
+        let viewController = ScheduleViewController(
+            closureDidTapSuccessButton: scheduleSuccessButtonTapped,
+            selectedDay: selectedDay)
+        present(viewController, animated: true)
+    }
     
+    // Метод даст активность кнопке "Создать"
+    private func createButtonEnabled() {
+        createButton.isEnabled = true
+    }
+    
+    // Метод выключит активность кнопке "Создать"
+    private func createButtonDisabled() {
+        createButton.isEnabled = false
+    }
+        
     @objc private func didTapCancelButton() {
+        dismiss(animated: true)
         print("Cancel")
     }
     
     @objc private func didTapCreateButton() {
+        newTracker = Tracker(
+            id: UUID(),
+            name: nameNewTracker,
+            color: .ypRed,
+            emoji: EmojiCollection.emojis[5],
+            schedule: selectedDay
+        )
+        if let newTracker {
+            closureDidTapCreateButton?(newTracker)
+            print(newTracker)
+
+        }
         print("create")
+        dismiss(animated: true)
+        
     }
     
+    @objc private func nameNewTrackerFieldDidChange() {
+        nameNewTracker = nameNewTrackerField.text ?? ""
+    }
     
     // Метод уберет клавиатуру по нажатию на Enter
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        nameNewTracker = textField.text ?? ""
+        print(nameNewTracker)
         textField.resignFirstResponder()
         return true
     }
+    
+    
     
 }
 
@@ -354,6 +412,12 @@ extension CreateTrackerViewController: UITextFieldDelegate {
             in: stringRange,
             with: string
         )
+        
+        if updatedText.count >= 1 {
+            createButtonEnabled()
+        } else {
+            createButtonDisabled()
+        }
         
         if updatedText.count >= 38 {
             setupContainerForNameHeightConstraint113()
