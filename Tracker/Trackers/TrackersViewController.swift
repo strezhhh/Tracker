@@ -9,7 +9,7 @@ final class TrackersViewController: UIViewController {
     private let stubImageIdentifier = "stubImage"
         
     // Кложура для метода нажатия кнопки + в ячейке
-    private lazy var forDoneButtonTapped: ((UInt) -> Void) = { [weak self] trackerID in
+    private lazy var forDoneButtonTapped: ((UUID) -> Void) = { [weak self] trackerID in
         guard let self else {
             Applogger.error("Self пустой")
             return
@@ -37,90 +37,96 @@ final class TrackersViewController: UIViewController {
         }
     }
     
+    // Кложура для метода нажатия кнопки "Создать" в CreateTrackerViewController
+    private lazy var forCreateButtonTapped: ((Tracker) -> Void) = { [weak self] newTracker in
+        self?.trackers.append(newTracker)
+        self?.collectionView.reloadData()
+    }
+    
     // Список категорий и вложенных в них трекеров
     private var categories: [TrackerCategory]?
     
     // Массив трекеров (на время разработки моковый массив)
     private var trackers: [Tracker] = [
                 Tracker(
-                    id: 1,
+                    id: UUID(),
                     name: "Постирать форму и заправить кровать",
                     color: .ypColorSelection1,
                     emoji: EmojiCollection.emojis[3],
                     schedule: nil,
                 ),
+        Tracker(
+            id: UUID(),
+            name: "Пробежать 5 км",
+            color: .ypColorSelection3,
+            emoji: EmojiCollection.emojis[2],
+            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+        ),
 //        Tracker(
-//            id: 2,
-//            name: "Пробежать 5 км",
-//            color: .ypColorSelection3,
-//            emoji: EmojiCollection.emojis[2],
-//            schedule: [2],
-//        ),
-//        Tracker(
-//            id: 3,
+//            id: UUID(),
 //            name: "Доделать спринт",
 //            color: .ypColorSelection4,
 //            emoji: EmojiCollection.emojis[5],
 //            schedule: [2],
 //        ),
 //        Tracker(
-//            id: 4,
+//            id: UUID(),
 //            name: "Пробежать 5 км",
 //            color: .ypColorSelection3,
 //            emoji: EmojiCollection.emojis[4],
 //            schedule: [3],
 //        ),
 //        Tracker(
-//            id: 5,
+//            id: UUID(),
 //            name: "Пробежать 5 км",
 //            color: .ypColorSelection3,
 //            emoji: EmojiCollection.emojis[5],
 //            schedule: [4],
 //        ),
 //        Tracker(
-//            id: 6,
+//            id: UUID(),
 //            name: "Пробежать 5 км",
 //            color: .ypColorSelection3,
 //            emoji: EmojiCollection.emojis[6],
 //            schedule: [5],
 //        ),
 //        Tracker(
-//            id: 7,
+//            id: UUID(),
 //            name: "Пробежать 5 км",
 //            color: .ypColorSelection3,
 //            emoji: EmojiCollection.emojis[7],
 //            schedule: [6],
 //        ),
 //                Tracker(
-//                    id: 8,
+//                    id: UUID(),
 //                    name: "Пробежать 5 км",
 //                    color: .ypColorSelection3,
 //                    emoji: EmojiCollection.emojis[8],
 //                    schedule: [7],
 //                ),
 //                Tracker(
-//                    id: 9,
+//                    id: UUID(),
 //                    name: "Пробежать 5 км",
 //                    color: .ypColorSelection8,
 //                    emoji: EmojiCollection.emojis[9],
 //                    schedule: [7, 2],
 //                ),
 //                Tracker(
-//                    id: 10,
+//                    id: UUID(),
 //                    name: "Пробежать 5 км",
 //                    color: .ypColorSelection5,
 //                    emoji: EmojiCollection.emojis[10],
 //                    schedule: [3, 4],
 //                ),
 //                Tracker(
-//                    id: 11,
+//                    id: UUID(),
 //                    name: "Пробежать 5 км",
 //                    color: .ypColorSelection8,
 //                    emoji: EmojiCollection.emojis[10],
 //                    schedule: [5, 6],
 //                ),
 //                Tracker(
-//                    id: 12,
+//                    id: UUID(),
 //                    name: "Пробежать 10 км",
 //                    color: .ypColorSelection6,
 //                    emoji: EmojiCollection.emojis[11],
@@ -288,9 +294,12 @@ final class TrackersViewController: UIViewController {
     // метод отфильтрует трекеры по видимости
     private func trackersForSelectedDate(_ date: Date) -> [Tracker] {
         let weekday = Calendar.current.component(.weekday, from: date)
+        guard let selectedWeekDay = WeekDay(rawValue: UInt(weekday)) else {
+            return []
+        }
         return trackers.filter { tracker in
             if let schedule = tracker.schedule {
-                return schedule.contains(UInt(weekday))
+                return schedule.contains(selectedWeekDay)//UInt(weekday))
             } else {
                 return true
             }
@@ -308,7 +317,7 @@ final class TrackersViewController: UIViewController {
     
     // Метод подготовит модальное окно создания нового трекера
     private func setupCreateTrackerViewController() {
-        let viewController = CreateTrackerViewController()
+        let viewController = CreateTrackerViewController(closureDidTapCreateButton: forCreateButtonTapped)
         present(viewController, animated: true)
     }
     
