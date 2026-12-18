@@ -51,7 +51,6 @@ final class CreateTrackerViewController: UIViewController {
             action: #selector(nameNewTrackerFieldDidChange),
             for: .editingChanged
         )
-        
         textField.translatesAutoresizingMaskIntoConstraints = false
         textField.clearButtonMode = .whileEditing
         return textField
@@ -278,7 +277,8 @@ final class CreateTrackerViewController: UIViewController {
         setupColorBackground()
         setupAddSubviews()
         setupConstraints()
-        nameNewTrackerField.delegate = self
+        setupDelegateForNameNewTrackerField()
+        dismissKeyboardByTapping()
     }
     
     // MARK: - Methods
@@ -292,6 +292,21 @@ final class CreateTrackerViewController: UIViewController {
     }
     
     // MARK: - Private Methods
+    
+    private func setupDelegateForNameNewTrackerField() {
+        nameNewTrackerField.delegate = self
+    }
+    
+    // Метод отслеживает тап в пустое место и убирает клавиатуру
+    private func dismissKeyboardByTapping() {
+        let tapping = UITapGestureRecognizer(
+            target: self,
+            action: #selector(dismissKeyboard)
+        )
+        
+        tapping.cancelsTouchesInView = false
+        view.addGestureRecognizer(tapping)
+    }
     
     // добавляем элементы в view
     private func setupAddSubviews() {
@@ -395,6 +410,10 @@ final class CreateTrackerViewController: UIViewController {
     
     @objc private func nameNewTrackerFieldDidChange() {
         nameNewTracker = nameNewTrackerField.text ?? ""
+    }
+    
+    @objc private func dismissKeyboard() {
+        view.endEditing(true)
     }
     
 }
