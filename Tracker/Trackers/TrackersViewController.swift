@@ -7,7 +7,7 @@ final class TrackersViewController: UIViewController {
     // MARK: - Private Properties
     
     private let stubImageIdentifier = "stubImage"
-        
+    
     // Кложура для метода нажатия кнопки + в ячейке
     private lazy var forDoneButtonTapped: ((UUID) -> Void) = { [weak self] trackerID in
         guard let self else {
@@ -48,13 +48,13 @@ final class TrackersViewController: UIViewController {
     
     // Массив трекеров (на время разработки моковый массив)
     private var trackers: [Tracker] = [
-                Tracker(
-                    id: UUID(),
-                    name: "Постирать форму и заправить кровать",
-                    color: .ypColorSelection1,
-                    emoji: EmojiCollection.emojis[3],
-                    schedule: nil,
-                ),
+        Tracker(
+            id: UUID(),
+            name: "Постирать форму и заправить кровать",
+            color: .ypColorSelection1,
+            emoji: EmojiCollection.emojis[3],
+            schedule: nil,
+        ),
         Tracker(
             id: UUID(),
             name: "Пробежать 5 км",
@@ -62,76 +62,76 @@ final class TrackersViewController: UIViewController {
             emoji: EmojiCollection.emojis[2],
             schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
         ),
-//        Tracker(
-//            id: UUID(),
-//            name: "Доделать спринт",
-//            color: .ypColorSelection4,
-//            emoji: EmojiCollection.emojis[5],
-//            schedule: [2],
-//        ),
-//        Tracker(
-//            id: UUID(),
-//            name: "Пробежать 5 км",
-//            color: .ypColorSelection3,
-//            emoji: EmojiCollection.emojis[4],
-//            schedule: [3],
-//        ),
-//        Tracker(
-//            id: UUID(),
-//            name: "Пробежать 5 км",
-//            color: .ypColorSelection3,
-//            emoji: EmojiCollection.emojis[5],
-//            schedule: [4],
-//        ),
-//        Tracker(
-//            id: UUID(),
-//            name: "Пробежать 5 км",
-//            color: .ypColorSelection3,
-//            emoji: EmojiCollection.emojis[6],
-//            schedule: [5],
-//        ),
-//        Tracker(
-//            id: UUID(),
-//            name: "Пробежать 5 км",
-//            color: .ypColorSelection3,
-//            emoji: EmojiCollection.emojis[7],
-//            schedule: [6],
-//        ),
-//                Tracker(
-//                    id: UUID(),
-//                    name: "Пробежать 5 км",
-//                    color: .ypColorSelection3,
-//                    emoji: EmojiCollection.emojis[8],
-//                    schedule: [7],
-//                ),
-//                Tracker(
-//                    id: UUID(),
-//                    name: "Пробежать 5 км",
-//                    color: .ypColorSelection8,
-//                    emoji: EmojiCollection.emojis[9],
-//                    schedule: [7, 2],
-//                ),
-//                Tracker(
-//                    id: UUID(),
-//                    name: "Пробежать 5 км",
-//                    color: .ypColorSelection5,
-//                    emoji: EmojiCollection.emojis[10],
-//                    schedule: [3, 4],
-//                ),
-//                Tracker(
-//                    id: UUID(),
-//                    name: "Пробежать 5 км",
-//                    color: .ypColorSelection8,
-//                    emoji: EmojiCollection.emojis[10],
-//                    schedule: [5, 6],
-//                ),
-//                Tracker(
-//                    id: UUID(),
-//                    name: "Пробежать 10 км",
-//                    color: .ypColorSelection6,
-//                    emoji: EmojiCollection.emojis[11],
-//                    schedule: [4],
-//                ),
+        //        Tracker(
+        //            id: UUID(),
+        //            name: "Доделать спринт",
+        //            color: .ypColorSelection4,
+        //            emoji: EmojiCollection.emojis[5],
+        //            schedule: [2],
+        //        ),
+        //        Tracker(
+        //            id: UUID(),
+        //            name: "Пробежать 5 км",
+        //            color: .ypColorSelection3,
+        //            emoji: EmojiCollection.emojis[4],
+        //            schedule: [3],
+        //        ),
+        //        Tracker(
+        //            id: UUID(),
+        //            name: "Пробежать 5 км",
+        //            color: .ypColorSelection3,
+        //            emoji: EmojiCollection.emojis[5],
+        //            schedule: [4],
+        //        ),
+        //        Tracker(
+        //            id: UUID(),
+        //            name: "Пробежать 5 км",
+        //            color: .ypColorSelection3,
+        //            emoji: EmojiCollection.emojis[6],
+        //            schedule: [5],
+        //        ),
+        //        Tracker(
+        //            id: UUID(),
+        //            name: "Пробежать 5 км",
+        //            color: .ypColorSelection3,
+        //            emoji: EmojiCollection.emojis[7],
+        //            schedule: [6],
+        //        ),
+        //                Tracker(
+        //                    id: UUID(),
+        //                    name: "Пробежать 5 км",
+        //                    color: .ypColorSelection3,
+        //                    emoji: EmojiCollection.emojis[8],
+        //                    schedule: [7],
+        //                ),
+        //                Tracker(
+        //                    id: UUID(),
+        //                    name: "Пробежать 5 км",
+        //                    color: .ypColorSelection8,
+        //                    emoji: EmojiCollection.emojis[9],
+        //                    schedule: [7, 2],
+        //                ),
+        //                Tracker(
+        //                    id: UUID(),
+        //                    name: "Пробежать 5 км",
+        //                    color: .ypColorSelection5,
+        //                    emoji: EmojiCollection.emojis[10],
+        //                    schedule: [3, 4],
+        //                ),
+        //                Tracker(
+        //                    id: UUID(),
+        //                    name: "Пробежать 5 км",
+        //                    color: .ypColorSelection8,
+        //                    emoji: EmojiCollection.emojis[10],
+        //                    schedule: [5, 6],
+        //                ),
+        //                Tracker(
+        //                    id: UUID(),
+        //                    name: "Пробежать 10 км",
+        //                    color: .ypColorSelection6,
+        //                    emoji: EmojiCollection.emojis[11],
+        //                    schedule: [4],
+        //                ),
     ]
     
     // Массив записей

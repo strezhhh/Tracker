@@ -9,7 +9,7 @@ final class PaddedTextField: UITextField {
         bottom: 0,
         right: 30
     )
-
+    
     override func textRect(forBounds bounds: CGRect) -> CGRect {
         return bounds.inset(by: textPadding)
     }

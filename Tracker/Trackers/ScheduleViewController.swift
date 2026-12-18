@@ -2,11 +2,11 @@ import UIKit
 
 // Класс где можно задать расписания для трекера
 final class ScheduleViewController: UIViewController {
- 
+    
     var closureDidTapSuccessButton: (([WeekDay]) -> Void)?
-
+    
     private var selectedDay: [WeekDay] = []
-
+    
     // Лейбл с фразой "Пасписание"
     private lazy var titleScheduleLabel: UILabel = {
         let label = UILabel()
@@ -15,7 +15,7 @@ final class ScheduleViewController: UIViewController {
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
-
+    
     // Кнопка Готово
     private lazy var successButton: UIButton = {
         let button = UIButton()
@@ -64,7 +64,7 @@ final class ScheduleViewController: UIViewController {
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
-
+    
     private lazy var fridayLabel: UILabel = {
         let label = UILabel()
         label.text = LocalizedStrings.scheduleFriday
@@ -105,7 +105,7 @@ final class ScheduleViewController: UIViewController {
         switcher.translatesAutoresizingMaskIntoConstraints = false
         return switcher
     }()
-
+    
     private lazy var tuesdaySwitch: UISwitch = {
         let switcher = UISwitch()
         switcher.onTintColor = .ypBlue
@@ -173,7 +173,7 @@ final class ScheduleViewController: UIViewController {
             separatorLine.heightAnchor.constraint(equalToConstant: 1),
             separatorLine.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
             separatorLine.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
-            ])
+        ])
         return container
     }()
     
@@ -217,7 +217,7 @@ final class ScheduleViewController: UIViewController {
             separatorLine.heightAnchor.constraint(equalToConstant: 1),
             separatorLine.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
             separatorLine.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
-
+            
         ])
         return container
     }()
@@ -262,7 +262,7 @@ final class ScheduleViewController: UIViewController {
             separatorLine.heightAnchor.constraint(equalToConstant: 1),
             separatorLine.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
             separatorLine.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
-
+            
         ])
         return container
     }()
@@ -285,7 +285,7 @@ final class ScheduleViewController: UIViewController {
             separatorLine.heightAnchor.constraint(equalToConstant: 1),
             separatorLine.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
             separatorLine.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
-
+            
         ])
         return container
     }()
@@ -322,7 +322,7 @@ final class ScheduleViewController: UIViewController {
         container.addSubview(sundayContainer)
         container.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-                        
+            
             mondayContainer.topAnchor.constraint(equalTo: container.topAnchor),
             tuesdayContainer.topAnchor.constraint(equalTo: mondayContainer.bottomAnchor),
             wednesdayContainer.topAnchor.constraint(equalTo: tuesdayContainer.bottomAnchor),
@@ -346,9 +346,9 @@ final class ScheduleViewController: UIViewController {
             fridayContainer.trailingAnchor.constraint(equalTo: container.trailingAnchor),
             saturdayContainer.trailingAnchor.constraint(equalTo: container.trailingAnchor),
             sundayContainer.trailingAnchor.constraint(equalTo: container.trailingAnchor),
-           
+            
             container.bottomAnchor.constraint(equalTo: sundayContainer.bottomAnchor),
-            ])
+        ])
         return container
     }()
     
@@ -387,12 +387,12 @@ final class ScheduleViewController: UIViewController {
             weekСotainer.topAnchor.constraint(equalTo: titleScheduleLabel.bottomAnchor, constant: 24),
             weekСotainer.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
             weekСotainer.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
-                        
+            
             successButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
             successButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
             successButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
             successButton.heightAnchor.constraint(equalToConstant: 60),
-
+            
             
         ])
     }
@@ -416,7 +416,7 @@ final class ScheduleViewController: UIViewController {
         print(selectedDay)
         dismiss(animated: true)
     }
-        
+    
     
     @objc private func mondaySwitchDidChange(_ sender: UISwitch) {
         if sender.isOn {

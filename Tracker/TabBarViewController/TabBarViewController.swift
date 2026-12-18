@@ -31,7 +31,7 @@ final class TabBarViewController: UITabBarController {
         
         let trackersViewController = TrackersViewController()
         let statisticsViewController = StatisticsViewController()
-
+        
         let trackersNavigationController = UINavigationController (
             rootViewController: trackersViewController
         )
@@ -45,7 +45,7 @@ final class TabBarViewController: UITabBarController {
             image: UIImage(named: trackersIconName),
             selectedImage: nil
         )
-
+        
         statisticsNavigationController.tabBarItem = UITabBarItem(
             title: statsTitle,
             image: UIImage(named: statsIconName),

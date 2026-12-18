@@ -3,7 +3,7 @@ import UIKit
 
 // Класс описывает ячейку коллекции
 final class TrackerCollectionViewCell: UICollectionViewCell {
-        
+    
     var closureDidTapDoneButton: ((UUID) -> Void)?
     
     private var tracker: Tracker?
@@ -17,14 +17,14 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         label.numberOfLines = 2
         return label
     }()
-
+    
     private lazy var trackerColorView: UIView = {
         let view = UIView()
         view.layer.cornerRadius = 16
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
-
+    
     private lazy var emojiButton: UIButton = {
         let button = UIButton()
         button.backgroundColor = .ypWhite.withAlphaComponent(0.3)
@@ -105,7 +105,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
                 return LocalizedStrings.wordDay2
             }
         }
-    
+        
     }
     
     // метод меняет изображение ячейки согласно присланному значению
@@ -126,7 +126,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         contentView.addSubview(countDaysLabel)
         contentView.addSubview(doneButton)
     }
-
+    
     // установим констрейнты для элементов ячейки
     private func setupConstraints() {
         NSLayoutConstraint.activate([
@@ -138,7 +138,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
             nameLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 12),
             nameLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -12),
             nameLabel.bottomAnchor.constraint(equalTo: trackerColorView.bottomAnchor, constant: -12),
-
+            
             emojiButton.topAnchor.constraint(equalTo: trackerColorView.topAnchor, constant: 12),
             emojiButton.leadingAnchor.constraint(equalTo: trackerColorView.leadingAnchor, constant: 12),
             emojiButton.widthAnchor.constraint(equalToConstant: 24),
@@ -153,7 +153,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
             doneButton.heightAnchor.constraint(equalToConstant: 34),
         ])
     }
-
-
+    
+    
 }
 

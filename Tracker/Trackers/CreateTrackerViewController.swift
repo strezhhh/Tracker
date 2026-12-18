@@ -16,19 +16,19 @@ final class CreateTrackerViewController: UIViewController {
     
     // Кложура для метода нажатия кнопки "Создать"
     var closureDidTapCreateButton: ((Tracker) -> Void)?
-
+    
     
     // Переменная хранит название для нового трекера
     private var nameNewTracker: String = ""
-        
+    
     // Пока тут заглушка для категорий
     private var selectedCategory: Category = Category.important
     
     // Тут хранится расписание
     private var selectedDay: [WeekDay] = []
-
+    
     private var newTracker: Tracker?
-        
+    
     // Лейбл с фразой "Новая привычка"
     private lazy var titleNewTrackerLabel: UILabel = {
         let label = UILabel()
@@ -50,7 +50,7 @@ final class CreateTrackerViewController: UIViewController {
             action: #selector(nameNewTrackerFieldDidChange),
             for: .editingChanged
         )
-
+        
         textField.translatesAutoresizingMaskIntoConstraints = false
         textField.clearButtonMode = .whileEditing
         return textField
@@ -106,7 +106,7 @@ final class CreateTrackerViewController: UIViewController {
         button.translatesAutoresizingMaskIntoConstraints = false
         return button
     }()
-
+    
     // Кнопка Расписание
     private lazy var scheduleButton: UIButton = {
         let button = UIButton()
@@ -193,7 +193,7 @@ final class CreateTrackerViewController: UIViewController {
             checkMarkSchedule.widthAnchor.constraint(equalToConstant: 24),
             checkMarkSchedule.heightAnchor.constraint(equalToConstant: 24),
             checkMarkSchedule.trailingAnchor.constraint(equalTo: scheduleButton.trailingAnchor, constant: -16),
-
+            
         ])
         return container
     }()
@@ -288,18 +288,18 @@ final class CreateTrackerViewController: UIViewController {
     
     // Меняем высоту контейнера для названия трекера на 113
     private func setupContainerForNameHeightConstraint113() {
-            containerForNameHeightConstraint.constant = 113
-            titleLengthError.isHidden = false
-            self.view.layoutIfNeeded()
+        containerForNameHeightConstraint.constant = 113
+        titleLengthError.isHidden = false
+        self.view.layoutIfNeeded()
     }
     
     // Меняем высоту контейнера для названия трекера на 99
     private func setupContainerForNameHeightConstraint99() {
-            containerForNameHeightConstraint.constant = 99
-            titleLengthError.isHidden = true
-            self.view.layoutIfNeeded()
+        containerForNameHeightConstraint.constant = 99
+        titleLengthError.isHidden = true
+        self.view.layoutIfNeeded()
     }
-
+    
     
     private func setupConstraints() {
         containerForNameHeightConstraint = containerForName.heightAnchor.constraint(equalToConstant: 99)
@@ -354,7 +354,7 @@ final class CreateTrackerViewController: UIViewController {
     private func createButtonDisabled() {
         createButton.isEnabled = false
     }
-        
+    
     @objc private func didTapCancelButton() {
         dismiss(animated: true)
         print("Cancel")
@@ -371,7 +371,7 @@ final class CreateTrackerViewController: UIViewController {
         if let newTracker {
             closureDidTapCreateButton?(newTracker)
             print(newTracker)
-
+            
         }
         print("create")
         dismiss(animated: true)
