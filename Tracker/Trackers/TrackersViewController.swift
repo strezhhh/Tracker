@@ -54,6 +54,7 @@ final class TrackersViewController: UIViewController {
             color: .ypColorSelection1,
             emoji: EmojiCollection.emojis[3],
             schedule: nil,
+            category: Category.home
         ),
         Tracker(
             id: UUID(),
@@ -61,8 +62,12 @@ final class TrackersViewController: UIViewController {
             color: .ypColorSelection3,
             emoji: EmojiCollection.emojis[2],
             schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+            category: Category.home
         ),
     ]
+    
+    // Трекеры разложенные по категориям
+    private var trackerCategory: [TrackerCategory] = []
     
     // Массив записей
     private var trackerRecords: [TrackerRecord] = []

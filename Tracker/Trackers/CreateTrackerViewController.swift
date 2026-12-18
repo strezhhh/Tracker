@@ -380,7 +380,8 @@ final class CreateTrackerViewController: UIViewController {
             name: nameNewTracker,
             color: .ypRed,
             emoji: EmojiCollection.emojis[5],
-            schedule: selectedDay
+            schedule: selectedDay,
+            category: selectedCategory
         )
         if let newTracker {
             closureDidTapCreateButton?(newTracker)
