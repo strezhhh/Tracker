@@ -5,6 +5,8 @@ import Logging
 // Класс создания нового трекера
 final class CreateTrackerViewController: UIViewController {
     
+    // MARK: - Private Properties
+    
     // Кложура для метода нажатия кнопки Готово в Расписании
     private lazy var scheduleSuccessButtonTapped: (([WeekDay]) -> Void) = { [weak self] days in
         guard let self else {
@@ -16,7 +18,6 @@ final class CreateTrackerViewController: UIViewController {
     
     // Кложура для метода нажатия кнопки "Создать"
     var closureDidTapCreateButton: ((Tracker) -> Void)?
-    
     
     // Переменная хранит название для нового трекера
     private var nameNewTracker: String = ""
@@ -261,6 +262,8 @@ final class CreateTrackerViewController: UIViewController {
         return container
     }()
     
+    // MARK: - Lifecycle
+    
     init(closureDidTapCreateButton:  @escaping ((Tracker) -> Void)) {
         self.closureDidTapCreateButton = closureDidTapCreateButton
         super.init(nibName: nil, bundle: nil)
@@ -277,6 +280,18 @@ final class CreateTrackerViewController: UIViewController {
         setupConstraints()
         nameNewTrackerField.delegate = self
     }
+    
+    // MARK: - Methods
+    
+    // Метод уберет клавиатуру по нажатию на Enter
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        nameNewTracker = textField.text ?? ""
+        print(nameNewTracker)
+        textField.resignFirstResponder()
+        return true
+    }
+    
+    // MARK: - Private Methods
     
     // добавляем элементы в view
     private func setupAddSubviews() {
@@ -326,7 +341,6 @@ final class CreateTrackerViewController: UIViewController {
     private func setupColorBackground() {
         view.backgroundColor = .ypWhite
     }
-    
     
     @objc private func didTapCategoryButton() {
         print("category")
@@ -382,17 +396,9 @@ final class CreateTrackerViewController: UIViewController {
         nameNewTracker = nameNewTrackerField.text ?? ""
     }
     
-    // Метод уберет клавиатуру по нажатию на Enter
-    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        nameNewTracker = textField.text ?? ""
-        print(nameNewTracker)
-        textField.resignFirstResponder()
-        return true
-    }
-    
-    
-    
 }
+
+// extension CreateTrackerViewController: UITextFieldDelegate
 
 extension CreateTrackerViewController: UITextFieldDelegate {
     
@@ -434,10 +440,3 @@ extension CreateTrackerViewController: UITextFieldDelegate {
         return true
     }
 }
-
-
-
-//
-//#Preview {
-//    CreateTrackerViewController()
-//}

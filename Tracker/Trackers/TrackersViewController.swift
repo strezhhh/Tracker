@@ -62,76 +62,6 @@ final class TrackersViewController: UIViewController {
             emoji: EmojiCollection.emojis[2],
             schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
         ),
-        //        Tracker(
-        //            id: UUID(),
-        //            name: "Доделать спринт",
-        //            color: .ypColorSelection4,
-        //            emoji: EmojiCollection.emojis[5],
-        //            schedule: [2],
-        //        ),
-        //        Tracker(
-        //            id: UUID(),
-        //            name: "Пробежать 5 км",
-        //            color: .ypColorSelection3,
-        //            emoji: EmojiCollection.emojis[4],
-        //            schedule: [3],
-        //        ),
-        //        Tracker(
-        //            id: UUID(),
-        //            name: "Пробежать 5 км",
-        //            color: .ypColorSelection3,
-        //            emoji: EmojiCollection.emojis[5],
-        //            schedule: [4],
-        //        ),
-        //        Tracker(
-        //            id: UUID(),
-        //            name: "Пробежать 5 км",
-        //            color: .ypColorSelection3,
-        //            emoji: EmojiCollection.emojis[6],
-        //            schedule: [5],
-        //        ),
-        //        Tracker(
-        //            id: UUID(),
-        //            name: "Пробежать 5 км",
-        //            color: .ypColorSelection3,
-        //            emoji: EmojiCollection.emojis[7],
-        //            schedule: [6],
-        //        ),
-        //                Tracker(
-        //                    id: UUID(),
-        //                    name: "Пробежать 5 км",
-        //                    color: .ypColorSelection3,
-        //                    emoji: EmojiCollection.emojis[8],
-        //                    schedule: [7],
-        //                ),
-        //                Tracker(
-        //                    id: UUID(),
-        //                    name: "Пробежать 5 км",
-        //                    color: .ypColorSelection8,
-        //                    emoji: EmojiCollection.emojis[9],
-        //                    schedule: [7, 2],
-        //                ),
-        //                Tracker(
-        //                    id: UUID(),
-        //                    name: "Пробежать 5 км",
-        //                    color: .ypColorSelection5,
-        //                    emoji: EmojiCollection.emojis[10],
-        //                    schedule: [3, 4],
-        //                ),
-        //                Tracker(
-        //                    id: UUID(),
-        //                    name: "Пробежать 5 км",
-        //                    color: .ypColorSelection8,
-        //                    emoji: EmojiCollection.emojis[10],
-        //                    schedule: [5, 6],
-        //                ),
-        //                Tracker(
-        //                    id: UUID(),
-        //                    name: "Пробежать 10 км",
-        //                    color: .ypColorSelection6,
-        //                    emoji: EmojiCollection.emojis[11],
-        //                    schedule: [4],
-        //                ),
     ]
     
     // Массив записей
@@ -139,9 +69,7 @@ final class TrackersViewController: UIViewController {
     
     // Отсортированный массив видимых трекеров на выбранный день
     private var visibleTrackers: [Tracker] = []
-    
-    // MARK: - private Lazy Properties
-    
+        
     // переменная хранит датапикер
     private lazy var datePicker: UIDatePicker = {
         let datePicker = UIDatePicker()
@@ -212,6 +140,7 @@ final class TrackersViewController: UIViewController {
     }()
     
     // MARK: - Lifecycle
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUINavigationBar()
@@ -240,9 +169,6 @@ final class TrackersViewController: UIViewController {
             stubContainer.centerXAnchor.constraint(equalTo: view.centerXAnchor),
         ])
     }
-    
-    
-    // MARK: - UINavigationBar Private Methods
     
     // Сборка UINavigationBar
     private func setupUINavigationBar() {
@@ -327,7 +253,7 @@ final class TrackersViewController: UIViewController {
     }
     
     // Обработчик выбора даты
-    @objc func datePickerValueChanged(_ sender: UIDatePicker) {
+    @objc private func datePickerValueChanged(_ sender: UIDatePicker) {
         sender.resignFirstResponder()
         let selectedDate = sender.date
         visibleTrackers = trackersForSelectedDate(selectedDate)
@@ -341,6 +267,8 @@ final class TrackersViewController: UIViewController {
     }
     
 }
+
+// MARK: - extension TrackersViewController: UICollectionViewDataSource
 
 extension TrackersViewController: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
@@ -382,6 +310,8 @@ extension TrackersViewController: UICollectionViewDataSource {
     }
 }
 
+// MARK: - extension TrackersViewController: UICollectionViewDelegateFlowLayout
+
 extension TrackersViewController: UICollectionViewDelegateFlowLayout {
     
     // Зададим динамическую ширину и константу-высоту ячейки
@@ -412,11 +342,5 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
     ) -> UIEdgeInsets {
         UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
     }
-    
-    
+        
 }
-
-
-//#Preview {
-//    TrackersViewController()
-//}

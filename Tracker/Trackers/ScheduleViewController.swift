@@ -3,7 +3,11 @@ import UIKit
 // Класс где можно задать расписания для трекера
 final class ScheduleViewController: UIViewController {
     
+    // MARK: - Properties
+    
     var closureDidTapSuccessButton: (([WeekDay]) -> Void)?
+    
+    // MARK: - Private Properties
     
     private var selectedDay: [WeekDay] = []
     
@@ -306,8 +310,6 @@ final class ScheduleViewController: UIViewController {
         return container
     }()
     
-    
-    
     // Контейнер для контейнеров недели
     private lazy var weekСotainer: UIView = {
         let container = UIView()
@@ -352,6 +354,7 @@ final class ScheduleViewController: UIViewController {
         return container
     }()
     
+    // MARK: -  Lifecycle
     
     init(closureDidTapSuccessButton: (([WeekDay]) -> Void)?,
          selectedDay: [WeekDay]) {
@@ -371,6 +374,8 @@ final class ScheduleViewController: UIViewController {
         setupConstraints()
         setupSwitches()
     }
+    
+    // MARK: - Private Methods
     
     // добавляем элементы в view
     private func setupAddSubviews() {

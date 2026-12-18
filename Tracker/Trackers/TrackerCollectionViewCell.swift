@@ -4,7 +4,11 @@ import UIKit
 // Класс описывает ячейку коллекции
 final class TrackerCollectionViewCell: UICollectionViewCell {
     
+    // MARK: - Properties
+    
     var closureDidTapDoneButton: ((UUID) -> Void)?
+    
+    // MARK: - Private Properties
     
     private var tracker: Tracker?
     
@@ -56,6 +60,8 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         return button
     }()
     
+    // MARK: - Lifecycle
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupAddSubviews()
@@ -66,6 +72,8 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         fatalError("init(coder:) has not been implemented")
     }
     
+    // MARK: - Methods
+    
     func setupTracker(with tracker: Tracker) {
         self.tracker = tracker
         nameLabel.text = tracker.name
@@ -75,17 +83,28 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         doneButton.backgroundColor = tracker.color
     }
     
+    // метод обновляет лейбл дней
+    func setupCountDaysLabel(count: Int) {
+        let word = changeWordDay(for: count)
+        countDaysLabel.text = "\(count) \(word)"
+    }
+    
+    // метод меняет изображение ячейки согласно присланному значению
+    func setupDoneButton(isDone: Bool) {
+        let imageName = isDone ? "checkmark" : "plus"
+        doneButton.setImage(UIImage(systemName: imageName), for: .normal)
+        doneButton.backgroundColor = tracker?.color?.withAlphaComponent(
+            isDone ? (0.3) : 1
+        )
+    }
+
+    // MARK: - Private Methods
+    
     // Обработчик нажатия на кнопку + в ячейке
     @objc private func didTapDoneButton() {
         //setupDoneButton(isDone: isDone)
         guard let tracker = self.tracker else { return }
         closureDidTapDoneButton?(tracker.id)
-    }
-    
-    // метод обновляет лейбл дней
-    func setupCountDaysLabel(count: Int) {
-        let word = changeWordDay(for: count)
-        countDaysLabel.text = "\(count) \(word)"
     }
     
     // приватный метод определит склонение день/дня/дней
@@ -107,16 +126,6 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         }
         
     }
-    
-    // метод меняет изображение ячейки согласно присланному значению
-    func setupDoneButton(isDone: Bool) {
-        let imageName = isDone ? "checkmark" : "plus"
-        doneButton.setImage(UIImage(systemName: imageName), for: .normal)
-        doneButton.backgroundColor = tracker?.color?.withAlphaComponent(
-            isDone ? (0.3) : 1
-        )
-    }
-    
     
     // добавляем элементы в ячейку
     private func setupAddSubviews() {
@@ -153,7 +162,6 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
             doneButton.heightAnchor.constraint(equalToConstant: 34),
         ])
     }
-    
-    
+
 }
 
