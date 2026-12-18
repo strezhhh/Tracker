@@ -4,7 +4,7 @@ import UIKit
 // Класс описывает ячейку коллекции
 final class TrackerCollectionViewCell: UICollectionViewCell {
         
-    var closureDidTapDoneButton: ((UInt) -> Void)?
+    var closureDidTapDoneButton: ((UUID) -> Void)?
     
     private var tracker: Tracker?
     
@@ -35,7 +35,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         return button
     }()
     
-    private var schedule: [UInt]?
+    private var schedule: [WeekDay]?
     
     private var countDaysLabel: UILabel = {
         let label = UILabel()
