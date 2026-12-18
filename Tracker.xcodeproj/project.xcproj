@@ -5,11 +5,21 @@
     "Release",
   ],
   "localizations": {
-    "development": "en",
+    "development": "ru",
     "supported": [
       "Base",
+      "en",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/apple/swift-log.git",
+      "version": {
+        "up-to-next-major-version": "1.17.2",
+      },
+    },
+  ],
   "files": [
     {
       "kind": "folder",
@@ -21,7 +31,7 @@
         {
           "target": "Tracker",
           "exclusions": [
-            "Info.plist",
+            "Application/Info.plist",
           ],
         },
       ],
@@ -44,6 +54,17 @@
         "frameworks",
         "resources",
       ],
+      "package-product-members": [
+        {
+          "package": "swift-log",
+          "product-name": "InMemoryLogging",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "swift-log",
+          "product-name": "Logging",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
@@ -51,7 +72,7 @@
         "CURRENT_PROJECT_VERSION": "1",
         "DEVELOPMENT_TEAM": "BGRF6AXZH6",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_FILE": "Tracker/Info.plist",
+        "INFOPLIST_FILE": "Tracker/Application/Info.plist",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.productivity",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
@@ -81,6 +102,7 @@
   "build-settings": {
     "ALWAYS_SEARCH_USER_PATHS": "NO",
     "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS": "YES",
+    "CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED": "YES",
     "CLANG_ANALYZER_NONNULL": "YES",
     "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
     "CLANG_CXX_LANGUAGE_STANDARD": "gnu++20",
@@ -140,6 +162,7 @@
     "SDKROOT": "iphoneos",
     "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "DEBUG $(inherited)",
     "SWIFT_COMPILATION_MODE[config=Release]": "wholemodule",
+    "SWIFT_EMIT_LOC_STRINGS": "YES",
     "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
     "VALIDATE_PRODUCT[config=Release]": "YES",
   },
