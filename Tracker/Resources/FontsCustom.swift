@@ -1,13 +1,6 @@
 
 import UIKit
 
-// Структура стиля шрифтов
-struct LabelFontStyle {
-    let font: UIFont
-    let color: UIColor
-}
-
-
 // Кастомные шрифты
 enum Fonts {
     static let YPBold34 = LabelFontStyle (
