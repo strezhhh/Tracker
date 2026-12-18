@@ -23,7 +23,7 @@ final class CreateTrackerViewController: UIViewController {
     private var nameNewTracker: String = ""
     
     // Пока тут заглушка для категорий
-    private var selectedCategory: Category = Category.important
+    private var selectedCategory: Category = Category.home
     
     // Тут хранится расписание
     private var selectedDay: [WeekDay] = []
