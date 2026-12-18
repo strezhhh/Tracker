@@ -1,6 +1,50 @@
 {
   "sourceLanguage" : "ru",
   "strings" : {
+    "categories.home" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дом"
+          }
+        }
+      }
+    },
+    "categories.important" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Важно"
+          }
+        }
+      }
+    },
+    "categories.job" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работа"
+          }
+        }
+      }
+    },
+    "categories.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Категории"
+          }
+        }
+      }
+    },
     "newTracker.buttonCancel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -68,10 +112,6 @@
       }
     },
     "newTracker.title" : {
-
-    },
-    "newTracker.Title" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -92,9 +132,6 @@
         }
       }
     },
-    "Schedule.Friday" : {
-
-    },
     "schedule.Monday" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -105,9 +142,6 @@
           }
         }
       }
-    },
-    "Schedule.Monday" : {
-
     },
     "schedule.Saturday" : {
       "extractionState" : "manual",
@@ -120,9 +154,6 @@
         }
       }
     },
-    "Schedule.Saturday" : {
-
-    },
     "schedule.Success" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -133,9 +164,6 @@
           }
         }
       }
-    },
-    "Schedule.Success" : {
-
     },
     "schedule.Sunday" : {
       "extractionState" : "manual",
@@ -148,9 +176,6 @@
         }
       }
     },
-    "Schedule.Sunday" : {
-
-    },
     "schedule.Thursday" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -161,9 +186,6 @@
           }
         }
       }
-    },
-    "Schedule.Thursday" : {
-
     },
     "schedule.Title" : {
       "extractionState" : "manual",
@@ -176,9 +198,6 @@
         }
       }
     },
-    "Schedule.Title" : {
-
-    },
     "schedule.Tuesday" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -190,9 +209,6 @@
         }
       }
     },
-    "Schedule.Tuesday" : {
-
-    },
     "schedule.Wednesday" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -203,9 +219,6 @@
           }
         }
       }
-    },
-    "Schedule.Wednesday" : {
-
     },
     "stub.label" : {
       "extractionState" : "manual",
