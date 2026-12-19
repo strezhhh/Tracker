@@ -107,13 +107,7 @@ final class CreateTrackerViewController: UIViewController {
     // Кнопка Категории
     private lazy var categoryButton: UIButton = {
         let button = UIButton()
-        button.setTitle(LocalizedStrings.newTrackerButtonCategory, for: .normal)
-        button.contentHorizontalAlignment = .left
-        button.setTitleColor(.ypBlack, for: .normal)
-        button.setTitleColor(.ypGray, for: .highlighted)
-        button.titleLabel?.font = Fonts.YPRegular17.font
         button.backgroundColor = .ypBackground
-        button.tintColor = .ypBlack
         button.layer.masksToBounds = true
         button.layer.cornerRadius = 16
         button.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
@@ -132,6 +126,15 @@ final class CreateTrackerViewController: UIViewController {
         button.addTarget(self, action: #selector(didTapScheduleButton), for: .touchUpInside)
         button.translatesAutoresizingMaskIntoConstraints = false
         return button
+    }()
+    
+    private lazy var categoryNameLabel: UILabel = {
+        let label = UILabel()
+        label.font = Fonts.YPRegular17.font
+        label.textAlignment = .left
+        label.text = LocalizedStrings.newTrackerButtonCategory
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
     }()
     
     private lazy var scheduleNameLabel: UILabel = {
@@ -157,6 +160,34 @@ final class CreateTrackerViewController: UIViewController {
         imageView.translatesAutoresizingMaskIntoConstraints = false
         return imageView
     }
+    
+    // Контейнер для кнопоки Категории
+    private lazy var containerForCategoryButtons: UIView = {
+        let container = UIView()
+        let checkMark = makeCheckMarkImageView()
+        container.addSubview(categoryButton)
+        container.addSubview(categoryNameLabel)
+        container.addSubview(checkMark)
+        container.translatesAutoresizingMaskIntoConstraints = false
+        container.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            
+            categoryButton.topAnchor.constraint(equalTo: container.topAnchor),
+            categoryButton.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            categoryButton.widthAnchor.constraint(equalTo: container.widthAnchor),
+            categoryButton.heightAnchor.constraint(equalToConstant: 75),
+            categoryButton.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+                          
+            categoryNameLabel.leadingAnchor.constraint(equalTo: categoryButton.leadingAnchor, constant: 16),
+            categoryNameLabel.centerYAnchor.constraint(equalTo: categoryButton.centerYAnchor),
+            
+            checkMark.centerYAnchor.constraint(equalTo: categoryButton.centerYAnchor),
+            checkMark.widthAnchor.constraint(equalToConstant: 24),
+            checkMark.heightAnchor.constraint(equalToConstant: 24),
+            checkMark.trailingAnchor.constraint(equalTo: categoryButton.trailingAnchor, constant: -16),
+        ])
+        return container
+    }()
     
     // Контейнер для кнопоки Расписание
     private lazy var containerForScheduleButtons: UIView = {
@@ -189,36 +220,27 @@ final class CreateTrackerViewController: UIViewController {
     // Контейнер для кнопок Категория и Расписание
     private lazy var containerForCategoryScheduleButtons: UIView = {
         let container = UIView()
-        let checkMarkCategory = makeCheckMarkImageView()
-        container.translatesAutoresizingMaskIntoConstraints = false
-        container.addSubview(categoryButton)
+        container.addSubview(containerForCategoryButtons)
         container.addSubview(containerForScheduleButtons)
         container.addSubview(separatorLineView)
-        container.addSubview(checkMarkCategory)
         container.translatesAutoresizingMaskIntoConstraints = false
 
         NSLayoutConstraint.activate([
-            categoryButton.topAnchor.constraint(equalTo: container.topAnchor),
-            categoryButton.leadingAnchor.constraint(equalTo: container.leadingAnchor),
-            categoryButton.widthAnchor.constraint(equalTo: container.widthAnchor),
-            categoryButton.heightAnchor.constraint(equalToConstant: 75),
+            containerForCategoryButtons.topAnchor.constraint(equalTo: container.topAnchor),
+            containerForCategoryButtons.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            containerForCategoryButtons.widthAnchor.constraint(equalTo: container.widthAnchor),
+            containerForCategoryButtons.heightAnchor.constraint(equalToConstant: 75),
             
-            containerForScheduleButtons.topAnchor.constraint(equalTo: categoryButton.bottomAnchor),
+            containerForScheduleButtons.topAnchor.constraint(equalTo: containerForCategoryButtons.bottomAnchor),
             containerForScheduleButtons.leadingAnchor.constraint(equalTo: container.leadingAnchor),
             containerForScheduleButtons.widthAnchor.constraint(equalTo: container.widthAnchor),
             scheduleButton.bottomAnchor.constraint(equalTo: container.bottomAnchor),
             
-            separatorLineView.topAnchor.constraint(equalTo: categoryButton.bottomAnchor),
+            separatorLineView.topAnchor.constraint(equalTo: containerForCategoryButtons.bottomAnchor),
             separatorLineView.centerXAnchor.constraint(equalTo: container.centerXAnchor),
             separatorLineView.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
             separatorLineView.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
             separatorLineView.heightAnchor.constraint(equalToConstant: 1),
-            
-            checkMarkCategory.centerYAnchor.constraint(equalTo: categoryButton.centerYAnchor),
-            checkMarkCategory.widthAnchor.constraint(equalToConstant: 24),
-            checkMarkCategory.heightAnchor.constraint(equalToConstant: 24),
-            checkMarkCategory.trailingAnchor.constraint(equalTo: categoryButton.trailingAnchor, constant: -16),
-            
         ])
         return container
     }()
