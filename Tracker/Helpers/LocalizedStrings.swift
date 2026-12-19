@@ -4,6 +4,7 @@ import Foundation
 enum LocalizedStrings {
     static let trackersTitle = String(localized: "trackers.title")
     static let stubLabel = String(localized: "stub.label")
+    static let trackersFilter = String(localized: "trackers.filter")
     
     static let newTrackerButtonCategory = String(localized: "newTracker.buttonCategory")
     static let newTrackerButtonSchedule = String(localized: "newTracker.buttonSchedule")
@@ -33,10 +34,16 @@ enum LocalizedStrings {
     static let categoriesJob = String(localized: "categories.job")
     static let categoriesHome = String(localized: "categories.home")
     
-    
-    //    static let  = String(localized: "")
-    //    static let  = String(localized: "")
-    //    static let  = String(localized: "")
-    //    static let  = String(localized: "")
+    static let weekDayMon = String(localized: "weekDay.mon")
+    static let weekDayTue = String(localized: "weekDay.tue")
+    static let weekDayWed = String(localized: "weekDay.wed")
+    static let weekDayThu = String(localized: "weekDay.thu")
+    static let weekDayFri = String(localized: "weekDay.fri")
+    static let weekDaySat = String(localized: "weekDay.sat")
+    static let weekDaySun = String(localized: "weekDay.sun")
+    static let weekDayAllDay = String(localized: "weekDay.allDay")
+        
+//    static let  = String(localized: "")
+
     
 }
