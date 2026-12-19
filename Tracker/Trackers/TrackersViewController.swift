@@ -70,8 +70,7 @@ final class TrackersViewController: UIViewController {
             name: "Постирать форму и заправить кровать",
             color: .ypColorSelection1,
             emoji: EmojiCollection.emojis[3],
-//            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-            schedule: nil,
+            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
             category: Category.home
         )
     ]
