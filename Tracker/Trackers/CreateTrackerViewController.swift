@@ -14,21 +14,37 @@ final class CreateTrackerViewController: UIViewController {
             return
         }
         self.selectedDay = days
+        self.isTimeMakeCreateButtonActive()
     }
     
     // Кложура для метода нажатия кнопки "Создать"
     var closureDidTapCreateButton: ((Tracker) -> Void)?
     
     // Переменная хранит название для нового трекера
-    private var nameNewTracker: String = ""
+    private var nameNewTracker: String?
     
-    // Пока тут заглушка для категорий
-    private var selectedCategory: Category = Category.home
+    // Тут храниться выбранная категория
+    private var selectedCategory: Category?
     
+    // TODO!
     // Тут хранится расписание
-    private var selectedDay: [WeekDay] = []
-    
+    private var selectedDay: [WeekDay]?
+        
     private var newTracker: Tracker?
+    
+    // View для скролла
+    private let scrollViewContainer: UIScrollView = {
+        let view = UIScrollView()
+         view.translatesAutoresizingMaskIntoConstraints = false
+         return view
+    }()
+    
+    // Контейнер для содержимого страницы
+    private var contentView: UIView = {
+       let view = UIView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
     
     // Лейбл с фразой "Новая привычка"
     private lazy var titleNewTrackerLabel: UILabel = {
@@ -93,7 +109,6 @@ final class CreateTrackerViewController: UIViewController {
         let button = UIButton()
         button.setTitle(LocalizedStrings.newTrackerButtonCategory, for: .normal)
         button.contentHorizontalAlignment = .left
-        button.configuration = config
         button.setTitleColor(.ypBlack, for: .normal)
         button.setTitleColor(.ypGray, for: .highlighted)
         button.titleLabel?.font = Fonts.YPRegular17.font
@@ -110,13 +125,6 @@ final class CreateTrackerViewController: UIViewController {
     // Кнопка Расписание
     private lazy var scheduleButton: UIButton = {
         let button = UIButton()
-        button.setTitle(LocalizedStrings.newTrackerButtonSchedule, for: .normal)
-        button.contentHorizontalAlignment = .left
-        button.configuration = config
-        button.setTitleColor(.ypBlack, for: .normal)
-        button.setTitleColor(.ypGray, for: .highlighted)
-        button.titleLabel?.font = Fonts.YPRegular17.font
-        button.tintColor = .ypBlack
         button.backgroundColor = .ypBackground
         button.layer.masksToBounds = true
         button.layer.cornerRadius = 16
@@ -126,17 +134,13 @@ final class CreateTrackerViewController: UIViewController {
         return button
     }()
     
-    // Конфиг для отступа текста в кнопке
-    private lazy var config: UIButton.Configuration = {
-        var config = UIButton.Configuration.plain()
-        config.contentInsets = NSDirectionalEdgeInsets(
-            top: 0,
-            leading: 16,
-            bottom: 0,
-            trailing: 0
-        )
-        config.titleAlignment = .leading
-        return config
+    private lazy var scheduleNameLabel: UILabel = {
+        let label = UILabel()
+        label.font = Fonts.YPRegular17.font
+        label.textAlignment = .left
+        label.text = LocalizedStrings.newTrackerButtonSchedule
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
     }()
     
     // Линия разделителя между кнопками Категории и Расписание
@@ -154,28 +158,54 @@ final class CreateTrackerViewController: UIViewController {
         return imageView
     }
     
+    // Контейнер для кнопоки Расписание
+    private lazy var containerForScheduleButtons: UIView = {
+        let container = UIView()
+        let checkMark = makeCheckMarkImageView()
+        container.addSubview(scheduleButton)
+        container.addSubview(scheduleNameLabel)
+        container.addSubview(checkMark)
+        container.translatesAutoresizingMaskIntoConstraints = false
+        container.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            
+            scheduleButton.topAnchor.constraint(equalTo: container.topAnchor),
+            scheduleButton.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            scheduleButton.widthAnchor.constraint(equalTo: container.widthAnchor),
+            scheduleButton.heightAnchor.constraint(equalToConstant: 75),
+            scheduleButton.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+                          
+            scheduleNameLabel.leadingAnchor.constraint(equalTo: scheduleButton.leadingAnchor, constant: 16),
+            scheduleNameLabel.centerYAnchor.constraint(equalTo: scheduleButton.centerYAnchor),
+            
+            checkMark.centerYAnchor.constraint(equalTo: scheduleButton.centerYAnchor),
+            checkMark.widthAnchor.constraint(equalToConstant: 24),
+            checkMark.heightAnchor.constraint(equalToConstant: 24),
+            checkMark.trailingAnchor.constraint(equalTo: scheduleButton.trailingAnchor, constant: -16),
+        ])
+        return container
+    }()
+    
     // Контейнер для кнопок Категория и Расписание
     private lazy var containerForCategoryScheduleButtons: UIView = {
         let container = UIView()
         let checkMarkCategory = makeCheckMarkImageView()
-        let checkMarkSchedule = makeCheckMarkImageView()
         container.translatesAutoresizingMaskIntoConstraints = false
         container.addSubview(categoryButton)
-        container.addSubview(scheduleButton)
+        container.addSubview(containerForScheduleButtons)
         container.addSubview(separatorLineView)
         container.addSubview(checkMarkCategory)
-        container.addSubview(checkMarkSchedule)
         container.translatesAutoresizingMaskIntoConstraints = false
+
         NSLayoutConstraint.activate([
             categoryButton.topAnchor.constraint(equalTo: container.topAnchor),
             categoryButton.leadingAnchor.constraint(equalTo: container.leadingAnchor),
             categoryButton.widthAnchor.constraint(equalTo: container.widthAnchor),
             categoryButton.heightAnchor.constraint(equalToConstant: 75),
             
-            scheduleButton.topAnchor.constraint(equalTo: categoryButton.bottomAnchor),
-            scheduleButton.leadingAnchor.constraint(equalTo: container.leadingAnchor),
-            scheduleButton.widthAnchor.constraint(equalTo: container.widthAnchor),
-            scheduleButton.heightAnchor.constraint(equalToConstant: 75),
+            containerForScheduleButtons.topAnchor.constraint(equalTo: categoryButton.bottomAnchor),
+            containerForScheduleButtons.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            containerForScheduleButtons.widthAnchor.constraint(equalTo: container.widthAnchor),
             scheduleButton.bottomAnchor.constraint(equalTo: container.bottomAnchor),
             
             separatorLineView.topAnchor.constraint(equalTo: categoryButton.bottomAnchor),
@@ -188,11 +218,6 @@ final class CreateTrackerViewController: UIViewController {
             checkMarkCategory.widthAnchor.constraint(equalToConstant: 24),
             checkMarkCategory.heightAnchor.constraint(equalToConstant: 24),
             checkMarkCategory.trailingAnchor.constraint(equalTo: categoryButton.trailingAnchor, constant: -16),
-            
-            checkMarkSchedule.centerYAnchor.constraint(equalTo: scheduleButton.centerYAnchor),
-            checkMarkSchedule.widthAnchor.constraint(equalToConstant: 24),
-            checkMarkSchedule.heightAnchor.constraint(equalToConstant: 24),
-            checkMarkSchedule.trailingAnchor.constraint(equalTo: scheduleButton.trailingAnchor, constant: -16),
             
         ])
         return container
@@ -261,6 +286,12 @@ final class CreateTrackerViewController: UIViewController {
         return container
     }()
     
+    private var containerEmoji: UIView = {
+       let view = UIView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
+    
     // MARK: - Lifecycle
     
     init(closureDidTapCreateButton:  @escaping ((Tracker) -> Void)) {
@@ -285,8 +316,8 @@ final class CreateTrackerViewController: UIViewController {
     
     // Метод уберет клавиатуру по нажатию на Enter
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        nameNewTracker = textField.text ?? ""
-        print(nameNewTracker)
+        nameNewTracker = textField.text ?? nil
+        print(nameNewTracker ?? "Имя: nil")
         textField.resignFirstResponder()
         return true
     }
@@ -310,10 +341,14 @@ final class CreateTrackerViewController: UIViewController {
     
     // добавляем элементы в view
     private func setupAddSubviews() {
-        view.addSubview(titleNewTrackerLabel)
-        view.addSubview(containerForName)
-        view.addSubview(containerForCategoryScheduleButtons)
-        view.addSubview(containerForCancelAndCreateButtons)
+        view.addSubview(scrollViewContainer)
+        scrollViewContainer.addSubview(contentView)
+        contentView.addSubview(titleNewTrackerLabel)
+        contentView.addSubview(containerForName)
+        contentView.addSubview(containerForCategoryScheduleButtons)
+        contentView.addSubview(containerForCancelAndCreateButtons)
+        contentView.addSubview(containerEmoji)
+
     }
     
     // Меняем высоту контейнера для названия трекера на 113
@@ -334,22 +369,43 @@ final class CreateTrackerViewController: UIViewController {
     private func setupConstraints() {
         containerForNameHeightConstraint = containerForName.heightAnchor.constraint(equalToConstant: 99)
         NSLayoutConstraint.activate([
-            titleNewTrackerLabel.topAnchor.constraint(equalTo: view.topAnchor, constant: 24),
-            titleNewTrackerLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             
-            containerForName.topAnchor.constraint(equalTo: view.topAnchor, constant: 80),
-            containerForName.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-            containerForName.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            scrollViewContainer.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            scrollViewContainer.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            scrollViewContainer.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            scrollViewContainer.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            
+            contentView.topAnchor.constraint(equalTo: scrollViewContainer.contentLayoutGuide.topAnchor),
+            contentView.bottomAnchor.constraint(equalTo: scrollViewContainer.contentLayoutGuide.bottomAnchor),
+            contentView.leadingAnchor.constraint(equalTo: scrollViewContainer.contentLayoutGuide.leadingAnchor),
+            contentView.widthAnchor.constraint(equalTo: scrollViewContainer.frameLayoutGuide.widthAnchor),
+            contentView.trailingAnchor.constraint(equalTo: scrollViewContainer.contentLayoutGuide.trailingAnchor),
+            
+            titleNewTrackerLabel.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 24),
+            titleNewTrackerLabel.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
+            
+            containerForName.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 80),
+            containerForName.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
+            containerForName.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
             containerForNameHeightConstraint,
             
             containerForCategoryScheduleButtons.topAnchor.constraint(equalTo: containerForName.bottomAnchor, constant: 0),
-            containerForCategoryScheduleButtons.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-            containerForCategoryScheduleButtons.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            containerForCategoryScheduleButtons.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
+            containerForCategoryScheduleButtons.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
             
-            containerForCancelAndCreateButtons.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-            containerForCancelAndCreateButtons.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-            containerForCancelAndCreateButtons.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            containerEmoji.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
+            containerEmoji.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
+            containerEmoji.topAnchor.constraint(equalTo: containerForCategoryScheduleButtons.bottomAnchor, constant: 16),
+            containerEmoji.heightAnchor.constraint(equalToConstant: 500),
+
+            
+            containerForCancelAndCreateButtons.topAnchor.constraint(equalTo: containerEmoji.bottomAnchor, constant: 20),
+            containerForCancelAndCreateButtons.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
+            containerForCancelAndCreateButtons.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
             containerForCancelAndCreateButtons.heightAnchor.constraint(equalToConstant: 60),
+            containerForCancelAndCreateButtons.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -20 )
+            
+
         ])
     }
     
@@ -358,6 +414,8 @@ final class CreateTrackerViewController: UIViewController {
     }
     
     @objc private func didTapCategoryButton() {
+        // сейчас пока ставим заглушку
+        selectedCategory = Category.important
         print("category")
     }
     
@@ -366,12 +424,25 @@ final class CreateTrackerViewController: UIViewController {
         print("schedule")
     }
     
-    // Метод подготовит модальное окно создания нового трекера
+    // Метод подготовит модальное окно для выбора расписания
     private func setupScheduleViewController() {
         let viewController = ScheduleViewController(
             closureDidTapSuccessButton: scheduleSuccessButtonTapped,
-            selectedDay: selectedDay)
+            selectedDay: selectedDay ?? [])
         present(viewController, animated: true)
+    }
+    
+    // Метод проверит пора ли дать активность кнопке "Создать"
+    // на основе заполненности названия, категории и расписания
+    // если пора то сделает кнопку активной.
+    private func isTimeMakeCreateButtonActive() {
+        if nameNewTracker != nil &&
+            selectedDay != nil &&
+            selectedCategory != nil {
+            createButtonEnabled()
+        } else {
+            createButtonDisabled()
+        }
     }
     
     // Метод даст активность кнопке "Создать"
@@ -390,6 +461,15 @@ final class CreateTrackerViewController: UIViewController {
     }
     
     @objc private func didTapCreateButton() {
+        // проверяем, что все необходимые переменные заполнены
+        guard
+            let nameNewTracker,
+            let selectedCategory,
+            let selectedDay
+                else {
+            Applogger.error("Название или выбранная категория или выбранные дни")
+            return
+        }
         newTracker = Tracker(
             id: UUID(),
             name: nameNewTracker,
@@ -409,10 +489,12 @@ final class CreateTrackerViewController: UIViewController {
     }
     
     @objc private func nameNewTrackerFieldDidChange() {
-        nameNewTracker = nameNewTrackerField.text ?? ""
+        isTimeMakeCreateButtonActive()
+        nameNewTracker = nameNewTrackerField.text ?? nil
     }
     
     @objc private func dismissKeyboard() {
+        isTimeMakeCreateButtonActive()
         view.endEditing(true)
     }
     
@@ -422,7 +504,7 @@ final class CreateTrackerViewController: UIViewController {
 
 extension CreateTrackerViewController: UITextFieldDelegate {
     
-    // добавим ограничение на количество симовлов
+    // добавим ограничение на количество символов
     func textField(
         _ textField: UITextField,
         shouldChangeCharactersIn range: NSRange,
@@ -440,9 +522,7 @@ extension CreateTrackerViewController: UITextFieldDelegate {
         )
         
         if updatedText.count >= 1 {
-            createButtonEnabled()
-        } else {
-            createButtonDisabled()
+            isTimeMakeCreateButtonActive()
         }
         
         if updatedText.count >= 38 {
@@ -457,6 +537,7 @@ extension CreateTrackerViewController: UITextFieldDelegate {
     // Метод обрабатывающий нажатие крестика в поле UITextField
     func textFieldShouldClear(_ textField: UITextField) -> Bool {
         setupContainerForNameHeightConstraint99()
+        isTimeMakeCreateButtonActive()
         return true
     }
 }
