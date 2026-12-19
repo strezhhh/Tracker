@@ -16,9 +16,17 @@ final class TrackersViewController: UIViewController {
         }
         let selectedDate = Calendar.current.startOfDay(for: datePicker.date)
         
+        // Если выбранная дата больше чем сегодня, то выходим из метода и ничего не делаем
+        if Calendar.current.startOfDay(for: Date()) < selectedDate {
+            return
+        }
+
+        
         // проверим есть ли запись с текущим trackerId и выбранной датой
         if let index = trackerRecords.firstIndex(where: {
+            // проверяем что встреченный перебором ID тождествен переданному
             $0.id == trackerID &&
+            // И день у встреченного трекера совпадает с текущим днем
             Calendar.current.isDate($0.date, inSameDayAs: selectedDate)
         } ) {
             // если есть удалим запись
@@ -53,17 +61,10 @@ final class TrackersViewController: UIViewController {
             name: "Постирать форму и заправить кровать",
             color: .ypColorSelection1,
             emoji: EmojiCollection.emojis[3],
+//            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
             schedule: nil,
             category: Category.home
-        ),
-        Tracker(
-            id: UUID(),
-            name: "Пробежать 5 км",
-            color: .ypColorSelection3,
-            emoji: EmojiCollection.emojis[2],
-            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-            category: Category.home
-        ),
+        )
     ]
     
     // Трекеры разложенные по категориям

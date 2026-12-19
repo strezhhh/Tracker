@@ -102,7 +102,6 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
     
     // Обработчик нажатия на кнопку + в ячейке
     @objc private func didTapDoneButton() {
-        //setupDoneButton(isDone: isDone)
         guard let tracker = self.tracker else { return }
         closureDidTapDoneButton?(tracker.id)
     }
