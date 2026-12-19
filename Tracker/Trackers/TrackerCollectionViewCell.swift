@@ -10,7 +10,11 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
     
     // MARK: - Private Properties
     
+    // Массив трекеров. А может тут нужен массив по категориям?
     private var tracker: Tracker?
+    
+    // Массив дней недели. А может тут нужен массив другого типа?
+    private var schedule: [WeekDay]?
     
     private lazy var nameLabel: UILabel = {
         let label = UILabel()
@@ -38,9 +42,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         button.translatesAutoresizingMaskIntoConstraints = false
         return button
     }()
-    
-    private var schedule: [WeekDay]?
-    
+        
     private var countDaysLabel: UILabel = {
         let label = UILabel()
         label.textColor = .ypBlack

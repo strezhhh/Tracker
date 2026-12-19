@@ -6,6 +6,15 @@ final class TrackersViewController: UIViewController {
     
     // MARK: - Private Properties
     
+    // Трекеры разложенные по категориям
+    private var trackerCategory: [TrackerCategory] = []
+    
+    // Массив записей
+    private var trackerRecords: [TrackerRecord] = []
+    
+    // Отсортированный массив видимых трекеров на выбранный день
+    private var visibleTrackers: [Tracker] = []
+    
     private let stubImageIdentifier = "stubImage"
     
     // Кложура для метода нажатия кнопки + в ячейке
@@ -66,16 +75,7 @@ final class TrackersViewController: UIViewController {
             category: Category.home
         )
     ]
-    
-    // Трекеры разложенные по категориям
-    private var trackerCategory: [TrackerCategory] = []
-    
-    // Массив записей
-    private var trackerRecords: [TrackerRecord] = []
-    
-    // Отсортированный массив видимых трекеров на выбранный день
-    private var visibleTrackers: [Tracker] = []
-        
+            
     // переменная хранит датапикер
     private lazy var datePicker: UIDatePicker = {
         let datePicker = UIDatePicker()
@@ -145,6 +145,21 @@ final class TrackersViewController: UIViewController {
         return collectionView
     }()
     
+    // Кнопка Фильтры
+    private lazy var filterButton: UIButton = {
+        let button = UIButton()
+        button.setTitle(LocalizedStrings.trackersFilter, for: .normal)
+        button.contentHorizontalAlignment = .center
+        button.setTitleColor(.ypWhite, for: .normal)
+        button.titleLabel?.font = Fonts.YPRegular17.font
+        button.backgroundColor = .ypBlue
+        button.layer.masksToBounds = true
+        button.layer.cornerRadius = 16
+        button.addTarget(self, action: #selector(didTapFilterButton), for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
+    
     // MARK: - Lifecycle
     
     override func viewDidLoad() {
@@ -183,6 +198,7 @@ final class TrackersViewController: UIViewController {
         setupSearchController()
         addCollection()
         setupDatePicker()
+        setupFilterButton()
     }
     
     // тестовое задание Добавить коллекцию
@@ -222,6 +238,18 @@ final class TrackersViewController: UIViewController {
         navigationController?.navigationBar.prefersLargeTitles = true
         navigationItem.largeTitleDisplayMode = .always
     }
+    
+    // Метод добавит кнопку Фильтры
+    private func setupFilterButton() {
+        view.addSubview(filterButton)
+        NSLayoutConstraint.activate([
+            filterButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -16),
+            filterButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            filterButton.widthAnchor.constraint(equalToConstant: 114),
+            filterButton.heightAnchor.constraint(equalToConstant: 50)
+        ])
+    }
+    
     
     // метод отфильтрует трекеры по видимости
     private func trackersForSelectedDate(_ date: Date) -> [Tracker] {
@@ -265,6 +293,11 @@ final class TrackersViewController: UIViewController {
         visibleTrackers = trackersForSelectedDate(selectedDate)
         collectionView.reloadData()
         showHiddenStub()
+    }
+    
+    // Обработчик нажатия на кнопку Фильтр
+    @objc private func didTapFilterButton() {
+        print("Фильтры")
     }
     
     private func setupVisibleTrackersFirstTime() {
