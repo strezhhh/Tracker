@@ -23,8 +23,14 @@ final class CreateTrackerViewController: UIViewController {
     // Переменная хранит название для нового трекера
     private var nameNewTracker: String?
     
-    // Тут храниться выбранная категория
+    // Переменная хранит выбранную категорию
     private var selectedCategory: Category?
+    
+    // Переменная хранит выбранную Emoji
+    private var selectedEmoji: EmojiCollection?
+    
+    // Переменная хранит выбранный цвет
+    private var selectedColor: ColorCollection?
     
     // TODO!
     // Тут хранится расписание
