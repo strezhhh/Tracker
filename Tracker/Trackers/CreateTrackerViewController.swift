@@ -474,7 +474,7 @@ final class CreateTrackerViewController: UIViewController {
             containerEmoji.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
             containerEmoji.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
             containerEmoji.topAnchor.constraint(equalTo: containerForCategoryScheduleButtons.bottomAnchor, constant: 16),
-            containerEmoji.heightAnchor.constraint(equalToConstant: 400),
+            containerEmoji.heightAnchor.constraint(equalToConstant: 350),
             
             
             containerForCancelAndCreateButtons.topAnchor.constraint(equalTo: containerEmoji.bottomAnchor, constant: 20),
