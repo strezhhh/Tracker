@@ -15,29 +15,36 @@ final class TrackersViewController: UIViewController {
                 Tracker(
                     id: UUID(),
                     name: "Подтянуться",
-                    color: .ypSelection1,
-                    emoji: EmojiCollection.emojis[3],
+                    color: ColorCollection.colors.randomElement(),
+                    emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),
                 Tracker(
                     id: UUID(),
-                    name: "Отжатсья",
-                    color: .ypSelection1,
-                    emoji: EmojiCollection.emojis[3],
+                    name: "Подтянуться",
+                    color: ColorCollection.colors.randomElement(),
+                    emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),
                 Tracker(
                     id: UUID(),
-                    name: "Присесть",
-                    color: .ypSelection1,
-                    emoji: EmojiCollection.emojis[3],
+                    name: "Подтянуться",
+                    color: ColorCollection.colors.randomElement(),
+                    emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),
                 Tracker(
                     id: UUID(),
-                    name: "Пробежаться",
-                    color: .ypSelection1,
-                    emoji: EmojiCollection.emojis[3],
+                    name: "Подтянуться",
+                    color: ColorCollection.colors.randomElement(),
+                    emoji: EmojiCollection.emojis.randomElement(),
+                    schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+                ),
+                Tracker(
+                    id: UUID(),
+                    name: "Подтянуться",
+                    color: ColorCollection.colors.randomElement(),
+                    emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),
             ]),
@@ -47,15 +54,8 @@ final class TrackersViewController: UIViewController {
                 Tracker(
                     id: UUID(),
                     name: "Постирать форму",
-                    color: .ypSelection1,
-                    emoji: EmojiCollection.emojis[3],
-                    schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-                ),
-                Tracker(
-                    id: UUID(),
-                    name: "Погладить форму",
-                    color: .ypSelection1,
-                    emoji: EmojiCollection.emojis[3],
+                    color: ColorCollection.colors.randomElement(),
+                    emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),
             ])
@@ -249,7 +249,7 @@ final class TrackersViewController: UIViewController {
     
     // Метод добавить дополнительное пространство внизу таблицы
     private func addBottomEmptySpace() {
-        collectionView.contentInset.bottom = 50
+        collectionView.contentInset.bottom = 100
     }
     
     // Настроит цвет фона экрана
