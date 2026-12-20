@@ -564,13 +564,15 @@ final class CreateTrackerViewController: UIViewController {
             Applogger.error("Название или выбранная категория или выбранные дни")
             return
         }
+        // временно сделаем рандомный выбор цвета из массива цветов
+        let randomColor = ColorCollection.colors.randomElement()
         newTracker = TrackerCategory(
             title: selectedCategory,
             trackers: [
                 Tracker(
                     id: UUID(),
                     name: nameNewTracker,
-                    color: .ypRed,
+                    color: randomColor,
                     emoji: EmojiCollection.emojis[5],
                     schedule: selectedDay,
                 )
