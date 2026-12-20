@@ -8,7 +8,7 @@ final class TrackersViewController: UIViewController {
     
     // Трекеры разложенные по категориям
     // тут храняться все трекеры и это главный источник данных
-    private var trackersCategory: [TrackerCategory] = [
+    private var categories: [TrackerCategory] = [
         TrackerCategory(
             title: Category.important,
             trackers: [
@@ -116,17 +116,17 @@ final class TrackersViewController: UIViewController {
     // Кложура для метода нажатия кнопки "Создать" в CreateTrackerViewController
     private lazy var forCreateButtonTapped: ((TrackerCategory) -> Void) = { [weak self] newCategory in
         guard let self else { return }
-        if let index = trackersCategory.firstIndex(where: {
+        if let index = categories.firstIndex(where: {
             $0.title == newCategory.title
         }) {
-            let oldCategory = trackersCategory[index]
+            let oldCategory = categories[index]
             
-            trackersCategory[index] = TrackerCategory(
+            categories[index] = TrackerCategory(
                 title: oldCategory.title,
                 trackers: oldCategory.trackers + newCategory.trackers
             )
         } else {
-            trackersCategory.append(newCategory)
+            categories.append(newCategory)
         }
         visibleTrackersCategory = trackersForSelectedDate(datePicker.date)
         collectionView.reloadData()
@@ -349,7 +349,7 @@ final class TrackersViewController: UIViewController {
         guard let selectedWeekDay = WeekDay(rawValue: UInt(weekday)) else {
             return []
         }
-        return trackersCategory.compactMap { category in
+        return categories.compactMap { category in
             let filteredTrackers = category.trackers.filter { tracker in
                 if let schedule = tracker.schedule {
                     return schedule.contains(selectedWeekDay)
@@ -490,7 +490,7 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
             return UICollectionReusableView()
         }
         
-        let title = trackersCategory[indexPath.section].title
+        let title = categories[indexPath.section].title
         header.setTitleLabel(with: title)
         return header
     }
@@ -508,13 +508,14 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
 
 extension TrackersViewController: UISearchResultsUpdating {
     
+    // Метод поиска. Только не понятно надо ли искать трекер который не соответствует сегодняшней дате?
+    // Пока реализован поиск по всем трекерам независимо от выбранной даты
     func updateSearchResults(for searchController: UISearchController) {
         let searchingText = searchController.searchBar.text ?? ""
-        
         if searchingText.isEmpty {
             visibleTrackersCategory = trackersForSelectedDate(datePicker.date)
         } else {
-            visibleTrackersCategory = trackersCategory.compactMap { category in
+            visibleTrackersCategory = categories.compactMap { category in
                 let filteredTrackers = category.trackers.filter { tracker in
                     tracker.name.localizedCaseInsensitiveContains(searchingText)
                 }
