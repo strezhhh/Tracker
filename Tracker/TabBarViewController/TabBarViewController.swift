@@ -17,11 +17,20 @@ final class TabBarViewController: UITabBarController {
     // хранит название для статистики
     let statsTitle = "Статистика"
     
+    // Линия разделителя над TabBar
+    private lazy var separatorLineView: UIView = {
+        let view = UIView()
+        view.backgroundColor = .ypGray
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
+    
     // MARK: - Lifecycle
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupViewControllers()
+        setupSeparatorLineTabBar()
     }
     
     // MARK: - Private Methods
@@ -55,5 +64,17 @@ final class TabBarViewController: UITabBarController {
         self.viewControllers = [trackersNavigationController, statisticsNavigationController]
     }
     
+    // Метод добавляет разделительную линию над TabBar
+    private func setupSeparatorLineTabBar() {
+        tabBar.addSubview(separatorLineView)
+        NSLayoutConstraint.activate([
+            separatorLineView.topAnchor.constraint(equalTo: tabBar.topAnchor),
+            separatorLineView.leadingAnchor.constraint(equalTo: tabBar.leadingAnchor),
+            separatorLineView.trailingAnchor.constraint(equalTo: tabBar.trailingAnchor),
+            separatorLineView.heightAnchor.constraint(
+                equalToConstant: 1 / UIScreen.main.scale
+            )
+        ])
+    }
     
 }
