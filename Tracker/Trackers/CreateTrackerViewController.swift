@@ -509,7 +509,7 @@ final class CreateTrackerViewController: UIViewController {
     
     @objc private func didTapCategoryButton() {
         // сейчас пока ставим заглушку
-        selectedCategory = Category.important
+        selectedCategory = Category.allCases.randomElement()
         categorySelectedLabel.text = selectedCategory?.rawValue
         categorySelectedLabel.isHidden = false
         print("category")
