@@ -7,15 +7,15 @@ final class TabBarViewController: UITabBarController {
     
     // переменная хранит название иконки ТабБара для кнопки "Трекеры"
     let trackersIconName = "TrackersIcon"
-    
+        
     // хранит название для трекеров
-    let trackersTitle = "Трекеры"
+    let trackersTitle = LocalizedStrings.tabBarTrackers
     
     // переменная хранит название иконки ТабБара для "Статистика"
-    let statsIconName = "StatisticsIcon"
+    let statsIconName =  "StatisticsIcon"
     
     // хранит название для статистики
-    let statsTitle = "Статистика"
+    let statsTitle = LocalizedStrings.tabBarStatistics
     
     // Линия разделителя над TabBar
     private lazy var separatorLineView: UIView = {
