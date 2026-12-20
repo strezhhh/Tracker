@@ -5,7 +5,8 @@ enum LocalizedStrings {
     static let trackersTitle = String(localized: "trackers.title")
     static let stubLabel = String(localized: "stub.label")
     static let trackersFilter = String(localized: "trackers.filter")
-    
+    static let searchControllerPlaceholder = String(localized: "searchController.placeholder")
+
     static let newTrackerButtonCategory = String(localized: "newTracker.buttonCategory")
     static let newTrackerButtonSchedule = String(localized: "newTracker.buttonSchedule")
     static let newTrackerStubName = String(localized: "newTracker.stubName")
