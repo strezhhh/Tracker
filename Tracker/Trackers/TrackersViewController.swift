@@ -8,13 +8,65 @@ final class TrackersViewController: UIViewController {
     
     // Трекеры разложенные по категориям
     // тут храняться все трекеры и это главный источник данных
-    private var trackersCategory: [TrackerCategory] = []
+    private var trackersCategory: [TrackerCategory] = [
+        TrackerCategory(
+            title: Category.important,
+            trackers: [
+                Tracker(
+                    id: UUID(),
+                    name: "Подтянуться",
+                    color: .ypSelection1,
+                    emoji: EmojiCollection.emojis[3],
+                    schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+                ),
+                Tracker(
+                    id: UUID(),
+                    name: "Отжатсья",
+                    color: .ypSelection1,
+                    emoji: EmojiCollection.emojis[3],
+                    schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+                ),
+                Tracker(
+                    id: UUID(),
+                    name: "Присесть",
+                    color: .ypSelection1,
+                    emoji: EmojiCollection.emojis[3],
+                    schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+                ),
+                Tracker(
+                    id: UUID(),
+                    name: "Пробежаться",
+                    color: .ypSelection1,
+                    emoji: EmojiCollection.emojis[3],
+                    schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+                ),
+            ]),
+        TrackerCategory(
+            title: Category.home,
+            trackers: [
+                Tracker(
+                    id: UUID(),
+                    name: "Постирать форму",
+                    color: .ypSelection1,
+                    emoji: EmojiCollection.emojis[3],
+                    schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+                ),
+                Tracker(
+                    id: UUID(),
+                    name: "Погладить форму",
+                    color: .ypSelection1,
+                    emoji: EmojiCollection.emojis[3],
+                    schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+                ),
+            ])
+        
+    ]
     
     // Массив записей
     private var trackerRecords: [TrackerRecord] = []
     
     // Отсортированный массив видимых трекеров на выбранный день
-    private var visibleTrackers: [Tracker] = []
+    private var visibleTrackersCategory: [TrackerCategory] = []
     
     private let stubImageIdentifier = "stubImage"
     
@@ -33,7 +85,6 @@ final class TrackersViewController: UIViewController {
             return
         }
         
-        
         // проверим есть ли запись с текущим trackerId и выбранной датой
         if let index = trackerRecords.firstIndex(where: {
             // проверяем что встреченный перебором ID тождествен переданному
@@ -51,90 +102,42 @@ final class TrackersViewController: UIViewController {
             )
             trackerRecords.append(record)
         }
-        if let index = visibleTrackers.firstIndex(where: { $0.id == trackerID }) {
-            let indexPath = IndexPath(row: index, section: 0)
-            collectionView.reloadItems(at: [indexPath])
+        for (section, category) in visibleTrackersCategory.enumerated() {
+            if let row = category.trackers.firstIndex(where: {
+                $0.id == trackerID
+            }) {
+                let indexPath = IndexPath(row: row, section: section)
+                collectionView.reloadItems(at: [indexPath])
+                break
+            }
         }
     }
     
     // Кложура для метода нажатия кнопки "Создать" в CreateTrackerViewController
-    private lazy var forCreateButtonTapped: ((Tracker) -> Void) = { [weak self] newTracker in
-        self?.trackers.append(newTracker)
-        self?.collectionView.reloadData()
+    private lazy var forCreateButtonTapped: ((TrackerCategory) -> Void) = { [weak self] newCategory in
+        guard let self else { return }
+        if let index = trackersCategory.firstIndex(where: {
+                $0.title == newCategory.title
+            }) {
+                let oldCategory = trackersCategory[index]
+
+                trackersCategory[index] = TrackerCategory(
+                    title: oldCategory.title,
+                    trackers: oldCategory.trackers + newCategory.trackers
+                )
+            } else {
+                trackersCategory.append(newCategory)
+            }
+        visibleTrackersCategory = trackersForSelectedDate(datePicker.date)
+        collectionView.reloadData()
+        showHiddenStub()
     }
     
     // Список категорий и вложенных в них трекеров
     private var categories: [TrackerCategory]?
     
     // Массив трекеров (на время разработки моковый массив)
-    private var trackers: [Tracker] = [
-        Tracker(
-            id: UUID(),
-            name: "Постирать форму и заправить кровать",
-            color: .ypSelection1,
-            emoji: EmojiCollection.emojis[3],
-            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-            category: Category.home
-        ),
-        Tracker(
-            id: UUID(),
-            name: "Постирать форму и заправить кровать",
-            color: .ypSelection1,
-            emoji: EmojiCollection.emojis[3],
-            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-            category: Category.home
-        ),
-        Tracker(
-            id: UUID(),
-            name: "Постирать форму и заправить кровать",
-            color: .ypSelection1,
-            emoji: EmojiCollection.emojis[3],
-            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-            category: Category.home
-        ),
-        Tracker(
-            id: UUID(),
-            name: "Постирать форму и заправить кровать",
-            color: .ypSelection1,
-            emoji: EmojiCollection.emojis[3],
-            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-            category: Category.home
-        ),
-        Tracker(
-            id: UUID(),
-            name: "Постирать форму и заправить кровать",
-            color: .ypSelection1,
-            emoji: EmojiCollection.emojis[3],
-            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-            category: Category.home
-        ),
-        Tracker(
-            id: UUID(),
-            name: "Постирать форму и заправить кровать",
-            color: .ypSelection1,
-            emoji: EmojiCollection.emojis[3],
-            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-            category: Category.home
-        ),
-        Tracker(
-            id: UUID(),
-            name: "Постирать форму и заправить кровать",
-            color: .ypSelection1,
-            emoji: EmojiCollection.emojis[3],
-            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-            category: Category.home
-        ),
-        Tracker(
-            id: UUID(),
-            name: "Постирать форму и заправить кровать",
-            color: .ypSelection1,
-            emoji: EmojiCollection.emojis[3],
-            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-            category: Category.home
-        ),
-        
-        
-    ]
+   // private var trackers: [Tracker] = []
     
     // переменная хранит датапикер
     private lazy var datePicker: UIDatePicker = {
@@ -255,7 +258,7 @@ final class TrackersViewController: UIViewController {
     }
     
     private func showHiddenStub() {
-        stubContainer.isHidden = visibleTrackers.isEmpty ? false : true
+        stubContainer.isHidden = visibleTrackersCategory.isEmpty ? false : true
     }
     
     // Метод покажет заглушку
@@ -333,17 +336,26 @@ final class TrackersViewController: UIViewController {
     
     
     // метод отфильтрует трекеры по видимости
-    private func trackersForSelectedDate(_ date: Date) -> [Tracker] {
+    private func trackersForSelectedDate(_ date: Date) -> [TrackerCategory] {
         let weekday = Calendar.current.component(.weekday, from: date)
         guard let selectedWeekDay = WeekDay(rawValue: UInt(weekday)) else {
             return []
         }
-        return trackers.filter { tracker in
-            if let schedule = tracker.schedule {
-                return schedule.contains(selectedWeekDay)//UInt(weekday))
-            } else {
-                return true
+        return trackersCategory.compactMap { category in
+            let filteredTrackers = category.trackers.filter { tracker in
+                if let schedule = tracker.schedule {
+                    return schedule.contains(selectedWeekDay)
+                } else {
+                    return true
+                }
             }
+            guard !filteredTrackers.isEmpty else {
+                return nil
+            }
+            return TrackerCategory(
+                title: category.title,
+                trackers: filteredTrackers
+            )
         }
     }
     
@@ -371,7 +383,7 @@ final class TrackersViewController: UIViewController {
     @objc private func datePickerValueChanged(_ sender: UIDatePicker) {
         sender.resignFirstResponder()
         let selectedDate = sender.date
-        visibleTrackers = trackersForSelectedDate(selectedDate)
+        visibleTrackersCategory = trackersForSelectedDate(selectedDate)
         collectionView.reloadData()
         showHiddenStub()
     }
@@ -383,7 +395,7 @@ final class TrackersViewController: UIViewController {
     
     private func setupVisibleTrackersFirstTime() {
         let today = Calendar.current.startOfDay(for: Date())
-        visibleTrackers = trackersForSelectedDate(today)
+        visibleTrackersCategory = trackersForSelectedDate(today)
     }
     
 }
@@ -392,21 +404,23 @@ final class TrackersViewController: UIViewController {
 
 extension TrackersViewController: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        print("Количество трекеров: \(trackers.count)")
-        return visibleTrackers.count
-        
+        print("Количество трекеров: \(visibleTrackersCategory[section].trackers.count)")
+        return visibleTrackersCategory[section].trackers.count
+    }
+    
+    // Выставим количество секций
+    func numberOfSections(in collectionView: UICollectionView) -> Int {
+        return visibleTrackersCategory.count
     }
     
     // создаем ячейку и задаем кложуру для обработки нажатия на doneButton
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as? TrackerCollectionViewCell else {
-            // TODO уведомление об ошибке
-            print("Что-то пошло не так")
+            Applogger.error("Не удалось создать ячейку TrackerCollectionViewCell")
             return UICollectionViewCell()
         }
-        print("Создаём ячейку")
         
-        let tracker = visibleTrackers[indexPath.row]
+        let tracker = visibleTrackersCategory[indexPath.section].trackers[indexPath.item]
         cell.setupTracker(with: tracker)
         
         // Передаем кложуру в ячейку
@@ -418,7 +432,6 @@ extension TrackersViewController: UICollectionViewDataSource {
         }
         // и передадим в лейбл ячейки
         cell.setupCountDaysLabel(count: countDays)
-        
         
         // нужно высчитать isDone для ячейки
         let isDone = trackerRecords.contains { record in
@@ -471,7 +484,7 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
             return UICollectionReusableView()
         }
         
-        let title = "Важное"
+        let title = trackersCategory[indexPath.section].title
         header.setTitleLabel(with: title)
         return header
     }
