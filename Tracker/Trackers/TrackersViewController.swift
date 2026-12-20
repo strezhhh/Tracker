@@ -58,6 +58,8 @@ final class TrackersViewController: UIViewController {
     
     private let TrackerCollectionViewHeaderIdentifier = "TrackerCollectionViewHeader"
     
+    private var currentDate: Date = Date()
+    
     // Кложура для метода нажатия кнопки + в ячейке
     private lazy var forDoneButtonTapped: ((UUID) -> Void) = { [weak self] trackerID in
         guard let self else {
@@ -370,9 +372,8 @@ final class TrackersViewController: UIViewController {
     
     // Обработчик выбора даты
     @objc private func datePickerValueChanged(_ sender: UIDatePicker) {
-        sender.resignFirstResponder()
-        let selectedDate = sender.date
-        visibleTrackersCategory = trackersForSelectedDate(selectedDate)
+        currentDate = sender.date
+        visibleTrackersCategory = trackersForSelectedDate(currentDate)
         collectionView.reloadData()
         showHiddenStub()
     }
@@ -383,8 +384,8 @@ final class TrackersViewController: UIViewController {
     }
     
     private func setupVisibleTrackersFirstTime() {
-        let today = Calendar.current.startOfDay(for: Date())
-        visibleTrackersCategory = trackersForSelectedDate(today)
+        currentDate = Calendar.current.startOfDay(for: Date())
+        visibleTrackersCategory = trackersForSelectedDate(currentDate)
     }
     
 }
@@ -425,7 +426,7 @@ extension TrackersViewController: UICollectionViewDataSource {
         // нужно высчитать isDone для ячейки
         let isDone = trackerRecords.contains { record in
             record.id == tracker.id &&
-            Calendar.current.isDate(record.date, inSameDayAs: datePicker.date)
+            Calendar.current.isDate(record.date, inSameDayAs: currentDate)
         }
         cell.setupDoneButton(isDone: isDone)
         return cell
