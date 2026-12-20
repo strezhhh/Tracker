@@ -354,6 +354,7 @@ final class TrackersViewController: UIViewController {
         navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = false
         searchController.searchResultsUpdater = self
+        searchController.delegate = self
     }
     
     // Метод подготовит модальное окно создания нового трекера
@@ -515,4 +516,19 @@ extension TrackersViewController: UISearchResultsUpdating {
     
 }
 
+// MARK: - extension TrackersViewController: UISearchControllerDelegate
 
+extension TrackersViewController: UISearchControllerDelegate {
+    
+    func didDismissSearchController(_ searchController: UISearchController) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            self.collectionView.setContentOffset(
+                self.collectionView.contentOffset,
+                animated: false
+            )
+            self.navigationController?.navigationBar.setNeedsLayout()
+            self.navigationController?.navigationBar.layoutIfNeeded()
+        }
+    }
+}
