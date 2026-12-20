@@ -14,6 +14,8 @@ final class CreateTrackerViewController: UIViewController {
             return
         }
         self.selectedDay = days
+        setupScheduleSelectedLabel()
+        categorySelectedLabel.isHidden = false
         self.isTimeMakeCreateButtonActive()
     }
     
@@ -35,19 +37,19 @@ final class CreateTrackerViewController: UIViewController {
     // TODO!
     // Тут хранится расписание
     private var selectedDay: [WeekDay]?
-        
+    
     private var newTracker: Tracker?
     
     // View для скролла
     private let scrollViewContainer: UIScrollView = {
         let view = UIScrollView()
-         view.translatesAutoresizingMaskIntoConstraints = false
-         return view
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
     }()
     
     // Контейнер для содержимого страницы
     private var contentView: UIView = {
-       let view = UIView()
+        let view = UIView()
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
@@ -175,6 +177,29 @@ final class CreateTrackerViewController: UIViewController {
         return label
     }()
     
+    private lazy var scheduleSelectedLabel: UILabel = {
+        let label = UILabel()
+        label.font = Fonts.YPRegular17.font
+        label.textColor = .ypGray
+        label.textAlignment = .left
+        label.isHidden = true
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private lazy var scheduleLabelStack: UIStackView = {
+        let stack = UIStackView(arrangedSubviews: [
+            scheduleTitleLabel,
+            scheduleSelectedLabel
+        ])
+        stack.axis = .vertical
+        stack.alignment = .leading
+        stack.spacing = 2
+        stack.isUserInteractionEnabled = false
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        return stack
+    }()
+    
     // Линия разделителя между кнопками Категории и Расписание
     private lazy var separatorLineView: UIView = {
         let view = UIView()
@@ -206,7 +231,7 @@ final class CreateTrackerViewController: UIViewController {
             categoryButton.widthAnchor.constraint(equalTo: container.widthAnchor),
             categoryButton.heightAnchor.constraint(equalToConstant: 75),
             categoryButton.bottomAnchor.constraint(equalTo: container.bottomAnchor),
-                          
+            
             categoryLabelStack.leadingAnchor.constraint(equalTo: categoryButton.leadingAnchor, constant: 16),
             categoryLabelStack.centerYAnchor.constraint(equalTo: categoryButton.centerYAnchor),
             
@@ -223,7 +248,7 @@ final class CreateTrackerViewController: UIViewController {
         let container = UIView()
         let checkMark = makeCheckMarkImageView()
         container.addSubview(scheduleButton)
-        container.addSubview(scheduleTitleLabel)
+        container.addSubview(scheduleLabelStack)
         container.addSubview(checkMark)
         container.translatesAutoresizingMaskIntoConstraints = false
         container.translatesAutoresizingMaskIntoConstraints = false
@@ -234,9 +259,9 @@ final class CreateTrackerViewController: UIViewController {
             scheduleButton.widthAnchor.constraint(equalTo: container.widthAnchor),
             scheduleButton.heightAnchor.constraint(equalToConstant: 75),
             scheduleButton.bottomAnchor.constraint(equalTo: container.bottomAnchor),
-                          
-            scheduleTitleLabel.leadingAnchor.constraint(equalTo: scheduleButton.leadingAnchor, constant: 16),
-            scheduleTitleLabel.centerYAnchor.constraint(equalTo: scheduleButton.centerYAnchor),
+            
+            scheduleLabelStack.leadingAnchor.constraint(equalTo: scheduleButton.leadingAnchor, constant: 16),
+            scheduleLabelStack.centerYAnchor.constraint(equalTo: scheduleButton.centerYAnchor),
             
             checkMark.centerYAnchor.constraint(equalTo: scheduleButton.centerYAnchor),
             checkMark.widthAnchor.constraint(equalToConstant: 24),
@@ -253,7 +278,7 @@ final class CreateTrackerViewController: UIViewController {
         container.addSubview(containerForScheduleButtons)
         container.addSubview(separatorLineView)
         container.translatesAutoresizingMaskIntoConstraints = false
-
+        
         NSLayoutConstraint.activate([
             containerForCategoryButtons.topAnchor.constraint(equalTo: container.topAnchor),
             containerForCategoryButtons.leadingAnchor.constraint(equalTo: container.leadingAnchor),
@@ -338,7 +363,7 @@ final class CreateTrackerViewController: UIViewController {
     }()
     
     private var containerEmoji: UIView = {
-       let view = UIView()
+        let view = UIView()
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
@@ -399,7 +424,7 @@ final class CreateTrackerViewController: UIViewController {
         contentView.addSubview(containerForCategoryScheduleButtons)
         contentView.addSubview(containerForCancelAndCreateButtons)
         contentView.addSubview(containerEmoji)
-
+        
     }
     
     // Меняем высоту контейнера для названия трекера на 113
@@ -448,7 +473,7 @@ final class CreateTrackerViewController: UIViewController {
             containerEmoji.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
             containerEmoji.topAnchor.constraint(equalTo: containerForCategoryScheduleButtons.bottomAnchor, constant: 16),
             containerEmoji.heightAnchor.constraint(equalToConstant: 500),
-
+            
             
             containerForCancelAndCreateButtons.topAnchor.constraint(equalTo: containerEmoji.bottomAnchor, constant: 20),
             containerForCancelAndCreateButtons.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
@@ -456,8 +481,24 @@ final class CreateTrackerViewController: UIViewController {
             containerForCancelAndCreateButtons.heightAnchor.constraint(equalToConstant: 60),
             containerForCancelAndCreateButtons.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -20 )
             
-
+            
         ])
+    }
+    
+    private func setupScheduleSelectedLabel() {
+        guard let selectedDay else {
+            return
+        }
+        if selectedDay.count == WeekDay.allCases.count {
+            scheduleSelectedLabel.text = LocalizedStrings.weekDayAllDay
+            scheduleSelectedLabel.isHidden = false
+        } else {
+            let title = selectedDay
+                .sorted {$0.sorted < $1.sorted}
+                .map{ $0.title }.joined(separator: ", ")
+            scheduleSelectedLabel.text = title
+            scheduleSelectedLabel.isHidden = false
+        }
     }
     
     private func setupColorBackground() {
