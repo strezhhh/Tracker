@@ -6,7 +6,7 @@ enum LocalizedStrings {
     static let stubLabel = String(localized: "stub.label")
     static let trackersFilter = String(localized: "trackers.filter")
     static let searchControllerPlaceholder = String(localized: "searchController.placeholder")
-
+    
     static let newTrackerButtonCategory = String(localized: "newTracker.buttonCategory")
     static let newTrackerButtonSchedule = String(localized: "newTracker.buttonSchedule")
     static let newTrackerStubName = String(localized: "newTracker.stubName")
@@ -43,8 +43,5 @@ enum LocalizedStrings {
     static let weekDaySat = String(localized: "weekDay.sat")
     static let weekDaySun = String(localized: "weekDay.sun")
     static let weekDayAllDay = String(localized: "weekDay.allDay")
-        
-//    static let  = String(localized: "")
-
     
 }

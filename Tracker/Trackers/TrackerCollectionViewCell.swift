@@ -42,7 +42,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         button.translatesAutoresizingMaskIntoConstraints = false
         return button
     }()
-        
+    
     private var countDaysLabel: UILabel = {
         let label = UILabel()
         label.textColor = .ypBlack
@@ -99,7 +99,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
             isDone ? (0.3) : 1
         )
     }
-
+    
     // MARK: - Private Methods
     
     // Обработчик нажатия на кнопку + в ячейке
@@ -163,6 +163,6 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
             doneButton.heightAnchor.constraint(equalToConstant: 34),
         ])
     }
-
+    
 }
 
