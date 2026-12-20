@@ -8,5 +8,5 @@ struct Tracker {
     let color: UIColor?
     let emoji: String?
     let schedule: [WeekDay]?
-    let category: Category
+//    let category: Category
 }
