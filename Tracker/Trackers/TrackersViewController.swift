@@ -21,28 +21,28 @@ final class TrackersViewController: UIViewController {
                 ),
                 Tracker(
                     id: UUID(),
-                    name: "Подтянуться",
+                    name: "Отжаться",
                     color: ColorCollection.colors.randomElement(),
                     emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),
                 Tracker(
                     id: UUID(),
-                    name: "Подтянуться",
+                    name: "Пробежаться",
                     color: ColorCollection.colors.randomElement(),
                     emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),
                 Tracker(
                     id: UUID(),
-                    name: "Подтянуться",
+                    name: "Сделать пресс",
                     color: ColorCollection.colors.randomElement(),
                     emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),
                 Tracker(
                     id: UUID(),
-                    name: "Подтянуться",
+                    name: "Берпи",
                     color: ColorCollection.colors.randomElement(),
                     emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
@@ -117,17 +117,17 @@ final class TrackersViewController: UIViewController {
     private lazy var forCreateButtonTapped: ((TrackerCategory) -> Void) = { [weak self] newCategory in
         guard let self else { return }
         if let index = trackersCategory.firstIndex(where: {
-                $0.title == newCategory.title
-            }) {
-                let oldCategory = trackersCategory[index]
-
-                trackersCategory[index] = TrackerCategory(
-                    title: oldCategory.title,
-                    trackers: oldCategory.trackers + newCategory.trackers
-                )
-            } else {
-                trackersCategory.append(newCategory)
-            }
+            $0.title == newCategory.title
+        }) {
+            let oldCategory = trackersCategory[index]
+            
+            trackersCategory[index] = TrackerCategory(
+                title: oldCategory.title,
+                trackers: oldCategory.trackers + newCategory.trackers
+            )
+        } else {
+            trackersCategory.append(newCategory)
+        }
         visibleTrackersCategory = trackersForSelectedDate(datePicker.date)
         collectionView.reloadData()
         showHiddenStub()
@@ -137,7 +137,7 @@ final class TrackersViewController: UIViewController {
     private var categories: [TrackerCategory]?
     
     // Массив трекеров (на время разработки моковый массив)
-   // private var trackers: [Tracker] = []
+    // private var trackers: [Tracker] = []
     
     // переменная хранит датапикер
     private lazy var datePicker: UIDatePicker = {
@@ -221,6 +221,14 @@ final class TrackersViewController: UIViewController {
         button.addTarget(self, action: #selector(didTapFilterButton), for: .touchUpInside)
         button.translatesAutoresizingMaskIntoConstraints = false
         return button
+    }()
+    
+    // Поисковая строка
+    private lazy var searchController: UISearchController = {
+        let controller = UISearchController()
+        controller.searchBar.placeholder = LocalizedStrings.searchControllerPlaceholder
+        controller.obscuresBackgroundDuringPresentation = false
+        return controller
     }()
     
     // MARK: - Lifecycle
@@ -361,11 +369,9 @@ final class TrackersViewController: UIViewController {
     
     // NavigatorBar SearchController
     private func setupSearchController() {
-        let searchController = UISearchController(searchResultsController: nil)
-        searchController.searchBar.placeholder = "Поиск"
-        searchController.obscuresBackgroundDuringPresentation = false
         navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = false
+        searchController.searchResultsUpdater = self
     }
     
     // Метод подготовит модальное окно создания нового трекера
@@ -495,6 +501,36 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
         
         CGSize(width: collectionView.frame.width, height: 18)
     }
-        
+    
 }
+
+// MARK: - extension TrackersViewController: UISearchResultsUpdating
+
+extension TrackersViewController: UISearchResultsUpdating {
+    
+    func updateSearchResults(for searchController: UISearchController) {
+        let searchingText = searchController.searchBar.text ?? ""
+        
+        if searchingText.isEmpty {
+            visibleTrackersCategory = trackersForSelectedDate(datePicker.date)
+        } else {
+            visibleTrackersCategory = trackersCategory.compactMap { category in
+                let filteredTrackers = category.trackers.filter { tracker in
+                    tracker.name.localizedCaseInsensitiveContains(searchingText)
+                }
+                guard !filteredTrackers.isEmpty else {
+                    return nil
+                }
+                return TrackerCategory (
+                    title: category.title,
+                    trackers: filteredTrackers
+                )
+            }
+        }
+        collectionView.reloadData()
+        showHiddenStub()
+    }
+    
+}
+
 
