@@ -174,7 +174,7 @@ final class ScheduleViewController: UIViewController {
             mondaySwitch.centerYAnchor.constraint(equalTo: container.centerYAnchor),
             
             separatorLine.bottomAnchor.constraint(equalTo: container.bottomAnchor),
-            separatorLine.heightAnchor.constraint(equalToConstant: 1),
+            separatorLine.heightAnchor.constraint(equalToConstant: 1 / UIScreen.main.scale),
             separatorLine.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
             separatorLine.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
         ])
@@ -196,7 +196,7 @@ final class ScheduleViewController: UIViewController {
             tuesdaySwitch.centerYAnchor.constraint(equalTo: container.centerYAnchor),
             
             separatorLine.bottomAnchor.constraint(equalTo: container.bottomAnchor),
-            separatorLine.heightAnchor.constraint(equalToConstant: 1),
+            separatorLine.heightAnchor.constraint(equalToConstant: 1 / UIScreen.main.scale),
             separatorLine.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
             separatorLine.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
         ])
@@ -218,7 +218,7 @@ final class ScheduleViewController: UIViewController {
             wednesdaySwitch.centerYAnchor.constraint(equalTo: container.centerYAnchor),
             
             separatorLine.bottomAnchor.constraint(equalTo: container.bottomAnchor),
-            separatorLine.heightAnchor.constraint(equalToConstant: 1),
+            separatorLine.heightAnchor.constraint(equalToConstant: 1 / UIScreen.main.scale),
             separatorLine.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
             separatorLine.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
             
@@ -241,7 +241,7 @@ final class ScheduleViewController: UIViewController {
             thursdaySwitch.centerYAnchor.constraint(equalTo: container.centerYAnchor),
             
             separatorLine.bottomAnchor.constraint(equalTo: container.bottomAnchor),
-            separatorLine.heightAnchor.constraint(equalToConstant: 1),
+            separatorLine.heightAnchor.constraint(equalToConstant: 1 / UIScreen.main.scale),
             separatorLine.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
             separatorLine.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
         ])
@@ -263,7 +263,7 @@ final class ScheduleViewController: UIViewController {
             fridaySwitch.centerYAnchor.constraint(equalTo: container.centerYAnchor),
             
             separatorLine.bottomAnchor.constraint(equalTo: container.bottomAnchor),
-            separatorLine.heightAnchor.constraint(equalToConstant: 1),
+            separatorLine.heightAnchor.constraint(equalToConstant: 1 / UIScreen.main.scale),
             separatorLine.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
             separatorLine.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
             
@@ -286,7 +286,7 @@ final class ScheduleViewController: UIViewController {
             saturdaySwitch.centerYAnchor.constraint(equalTo: container.centerYAnchor),
             
             separatorLine.bottomAnchor.constraint(equalTo: container.bottomAnchor),
-            separatorLine.heightAnchor.constraint(equalToConstant: 1),
+            separatorLine.heightAnchor.constraint(equalToConstant: 1 / UIScreen.main.scale),
             separatorLine.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
             separatorLine.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
             

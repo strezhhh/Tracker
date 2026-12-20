@@ -295,7 +295,7 @@ final class CreateTrackerViewController: UIViewController {
             separatorLineView.centerXAnchor.constraint(equalTo: container.centerXAnchor),
             separatorLineView.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
             separatorLineView.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
-            separatorLineView.heightAnchor.constraint(equalToConstant: 1),
+            separatorLineView.heightAnchor.constraint(equalToConstant: 1 / UIScreen.main.scale),
         ])
         return container
     }()
