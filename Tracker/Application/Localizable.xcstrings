@@ -220,6 +220,17 @@
         }
       }
     },
+    "searchController.placeholder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите название трекера"
+          }
+        }
+      }
+    },
     "stub.label" : {
       "extractionState" : "manual",
       "localizations" : {
