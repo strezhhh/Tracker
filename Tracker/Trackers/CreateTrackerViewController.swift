@@ -20,7 +20,7 @@ final class CreateTrackerViewController: UIViewController {
     }
     
     // Кложура для метода нажатия кнопки "Создать"
-    var closureDidTapCreateButton: ((Tracker) -> Void)?
+    var closureDidTapCreateButton: ((TrackerCategory) -> Void)?
     
     // Переменная хранит название для нового трекера
     private var nameNewTracker: String?
@@ -38,7 +38,7 @@ final class CreateTrackerViewController: UIViewController {
     // Тут хранится расписание
     private var selectedDay: [WeekDay]?
     
-    private var newTracker: Tracker?
+    private var newTracker: TrackerCategory?
     
     // View для скролла
     private let scrollViewContainer: UIScrollView = {
@@ -370,7 +370,7 @@ final class CreateTrackerViewController: UIViewController {
     
     // MARK: - Lifecycle
     
-    init(closureDidTapCreateButton:  @escaping ((Tracker) -> Void)) {
+    init(closureDidTapCreateButton:  @escaping ((TrackerCategory) -> Void)) {
         self.closureDidTapCreateButton = closureDidTapCreateButton
         super.init(nibName: nil, bundle: nil)
     }
@@ -564,14 +564,17 @@ final class CreateTrackerViewController: UIViewController {
             Applogger.error("Название или выбранная категория или выбранные дни")
             return
         }
-        newTracker = Tracker(
-            id: UUID(),
-            name: nameNewTracker,
-            color: .ypRed,
-            emoji: EmojiCollection.emojis[5],
-            schedule: selectedDay,
-            category: selectedCategory
-        )
+        newTracker = TrackerCategory(
+            title: selectedCategory,
+            trackers: [
+                Tracker(
+                    id: UUID(),
+                    name: nameNewTracker,
+                    color: .ypRed,
+                    emoji: EmojiCollection.emojis[5],
+                    schedule: selectedDay,
+                )
+            ])
         if let newTracker {
             closureDidTapCreateButton?(newTracker)
             print(newTracker)
