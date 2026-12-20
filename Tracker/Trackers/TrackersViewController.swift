@@ -33,20 +33,6 @@ final class TrackersViewController: UIViewController {
                     emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),
-                Tracker(
-                    id: UUID(),
-                    name: "Сделать пресс",
-                    color: ColorCollection.colors.randomElement(),
-                    emoji: EmojiCollection.emojis.randomElement(),
-                    schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-                ),
-                Tracker(
-                    id: UUID(),
-                    name: "Берпи",
-                    color: ColorCollection.colors.randomElement(),
-                    emoji: EmojiCollection.emojis.randomElement(),
-                    schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
-                ),
             ]),
         TrackerCategory(
             title: Category.home,
@@ -132,9 +118,6 @@ final class TrackersViewController: UIViewController {
         collectionView.reloadData()
         showHiddenStub()
     }
-    
-    // Список категорий и вложенных в них трекеров
-    private var categories: [TrackerCategory]?
     
     // Массив трекеров (на время разработки моковый массив)
     // private var trackers: [Tracker] = []
