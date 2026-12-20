@@ -101,6 +101,7 @@ final class CreateTrackerViewController: UIViewController {
             nameNewTrackerField.topAnchor.constraint(equalTo: view.topAnchor),
             nameNewTrackerField.widthAnchor.constraint(equalTo: view.widthAnchor),
             nameNewTrackerField.heightAnchor.constraint(equalToConstant: 75),
+            nameNewTrackerField.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             
             titleLengthError.topAnchor.constraint(equalTo: nameNewTrackerField.bottomAnchor, constant: 8),
             titleLengthError.centerXAnchor.constraint(equalTo: nameNewTrackerField.centerXAnchor),
@@ -362,6 +363,7 @@ final class CreateTrackerViewController: UIViewController {
         return container
     }()
     
+    // Контейнер заглушка для имитации скрола
     private var containerEmoji: UIView = {
         let view = UIView()
         view.translatesAutoresizingMaskIntoConstraints = false
@@ -472,7 +474,7 @@ final class CreateTrackerViewController: UIViewController {
             containerEmoji.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
             containerEmoji.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
             containerEmoji.topAnchor.constraint(equalTo: containerForCategoryScheduleButtons.bottomAnchor, constant: 16),
-            containerEmoji.heightAnchor.constraint(equalToConstant: 500),
+            containerEmoji.heightAnchor.constraint(equalToConstant: 400),
             
             
             containerForCancelAndCreateButtons.topAnchor.constraint(equalTo: containerEmoji.bottomAnchor, constant: 20),
@@ -573,7 +575,7 @@ final class CreateTrackerViewController: UIViewController {
                     id: UUID(),
                     name: nameNewTracker,
                     color: randomColor,
-                    emoji: EmojiCollection.emojis[5],
+                    emoji: EmojiCollection.emojis.randomElement(),
                     schedule: selectedDay,
                 )
             ])
