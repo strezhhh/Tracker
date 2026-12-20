@@ -68,7 +68,7 @@ final class TrackersViewController: UIViewController {
         Tracker(
             id: UUID(),
             name: "Постирать форму и заправить кровать",
-            color: .ypColorSelection1,
+            color: .ypSelection1,
             emoji: EmojiCollection.emojis[3],
             schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
             category: Category.home
