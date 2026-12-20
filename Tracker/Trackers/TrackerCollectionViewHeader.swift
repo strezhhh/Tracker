@@ -29,7 +29,7 @@ final class TrackerCollectionViewHeader: UICollectionReusableView {
         fatalError("init(coder:) has not been implemented")
     }
     
-    func setTitleLabel(with text: String) {
-        titleLabel.text = text
+    func setTitleLabel(with category: Category) {
+        titleLabel.text = category.rawValue
     }
 }
