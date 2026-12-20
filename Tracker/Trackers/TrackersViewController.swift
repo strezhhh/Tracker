@@ -120,10 +120,7 @@ final class TrackersViewController: UIViewController {
         collectionView.reloadData()
         showHiddenStub()
     }
-    
-    // Массив трекеров (на время разработки моковый массив)
-    // private var trackers: [Tracker] = []
-    
+        
     // переменная хранит датапикер
     private lazy var datePicker: UIDatePicker = {
         let datePicker = UIDatePicker()
