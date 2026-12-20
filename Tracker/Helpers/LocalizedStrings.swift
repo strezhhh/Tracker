@@ -44,4 +44,7 @@ enum LocalizedStrings {
     static let weekDaySun = String(localized: "weekDay.sun")
     static let weekDayAllDay = String(localized: "weekDay.allDay")
     
+    static let tabBarStatistics = String(localized: "tabBar.statistics")
+    static let tabBarTrackers = String(localized: "tabBar.trackers")
+    
 }
