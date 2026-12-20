@@ -7,7 +7,8 @@ final class TrackersViewController: UIViewController {
     // MARK: - Private Properties
     
     // Трекеры разложенные по категориям
-    private var trackerCategory: [TrackerCategory] = []
+    // тут храняться все трекеры и это главный источник данных
+    private var trackersCategory: [TrackerCategory] = []
     
     // Массив записей
     private var trackerRecords: [TrackerRecord] = []
@@ -224,11 +225,12 @@ final class TrackersViewController: UIViewController {
     // Настраиваем кнопку + в NavigationBar
     private func setupButtonPlus() {
         navigationItem.leftBarButtonItem = UIBarButtonItem(
-            image: UIImage(systemName: "plus"),
+            image: UIImage(named: "AddTrackerIcon")?.withRenderingMode(.alwaysTemplate),
             style: .plain,
             target: self,
             action: #selector(didTapAddTrackerButton)
         )
+        navigationItem.leftBarButtonItem?.tintColor = .black
     }
     
     // NavigatorBar. Настраиваем большой заголовок
@@ -236,6 +238,10 @@ final class TrackersViewController: UIViewController {
         navigationItem.title = LocalizedStrings.trackersTitle
         navigationController?.navigationBar.prefersLargeTitles = true
         navigationItem.largeTitleDisplayMode = .always
+        navigationController?.navigationBar.largeTitleTextAttributes = [
+            .font: Fonts.YPBold34.font,
+            .foregroundColor: UIColor.ypBlack
+        ]
     }
     
     // Метод добавит кнопку Фильтры
