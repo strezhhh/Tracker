@@ -134,7 +134,7 @@ final class CreateTrackerViewController: UIViewController {
         return button
     }()
     
-    private lazy var categoryNameLabel: UILabel = {
+    private lazy var categoryTitleLabel: UILabel = {
         let label = UILabel()
         label.font = Fonts.YPRegular17.font
         label.textAlignment = .left
@@ -143,7 +143,30 @@ final class CreateTrackerViewController: UIViewController {
         return label
     }()
     
-    private lazy var scheduleNameLabel: UILabel = {
+    private lazy var categorySelectedLabel: UILabel = {
+        let label = UILabel()
+        label.font = Fonts.YPRegular17.font
+        label.textColor = .ypGray
+        label.textAlignment = .left
+        label.isHidden = true
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private lazy var categoryLabelStack: UIStackView = {
+        let stack = UIStackView(arrangedSubviews: [
+            categoryTitleLabel,
+            categorySelectedLabel
+        ])
+        stack.axis = .vertical
+        stack.alignment = .leading
+        stack.spacing = 2
+        stack.isUserInteractionEnabled = false
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        return stack
+    }()
+    
+    private lazy var scheduleTitleLabel: UILabel = {
         let label = UILabel()
         label.font = Fonts.YPRegular17.font
         label.textAlignment = .left
@@ -172,7 +195,7 @@ final class CreateTrackerViewController: UIViewController {
         let container = UIView()
         let checkMark = makeCheckMarkImageView()
         container.addSubview(categoryButton)
-        container.addSubview(categoryNameLabel)
+        container.addSubview(categoryLabelStack)
         container.addSubview(checkMark)
         container.translatesAutoresizingMaskIntoConstraints = false
         container.translatesAutoresizingMaskIntoConstraints = false
@@ -184,8 +207,8 @@ final class CreateTrackerViewController: UIViewController {
             categoryButton.heightAnchor.constraint(equalToConstant: 75),
             categoryButton.bottomAnchor.constraint(equalTo: container.bottomAnchor),
                           
-            categoryNameLabel.leadingAnchor.constraint(equalTo: categoryButton.leadingAnchor, constant: 16),
-            categoryNameLabel.centerYAnchor.constraint(equalTo: categoryButton.centerYAnchor),
+            categoryLabelStack.leadingAnchor.constraint(equalTo: categoryButton.leadingAnchor, constant: 16),
+            categoryLabelStack.centerYAnchor.constraint(equalTo: categoryButton.centerYAnchor),
             
             checkMark.centerYAnchor.constraint(equalTo: categoryButton.centerYAnchor),
             checkMark.widthAnchor.constraint(equalToConstant: 24),
@@ -200,7 +223,7 @@ final class CreateTrackerViewController: UIViewController {
         let container = UIView()
         let checkMark = makeCheckMarkImageView()
         container.addSubview(scheduleButton)
-        container.addSubview(scheduleNameLabel)
+        container.addSubview(scheduleTitleLabel)
         container.addSubview(checkMark)
         container.translatesAutoresizingMaskIntoConstraints = false
         container.translatesAutoresizingMaskIntoConstraints = false
@@ -212,8 +235,8 @@ final class CreateTrackerViewController: UIViewController {
             scheduleButton.heightAnchor.constraint(equalToConstant: 75),
             scheduleButton.bottomAnchor.constraint(equalTo: container.bottomAnchor),
                           
-            scheduleNameLabel.leadingAnchor.constraint(equalTo: scheduleButton.leadingAnchor, constant: 16),
-            scheduleNameLabel.centerYAnchor.constraint(equalTo: scheduleButton.centerYAnchor),
+            scheduleTitleLabel.leadingAnchor.constraint(equalTo: scheduleButton.leadingAnchor, constant: 16),
+            scheduleTitleLabel.centerYAnchor.constraint(equalTo: scheduleButton.centerYAnchor),
             
             checkMark.centerYAnchor.constraint(equalTo: scheduleButton.centerYAnchor),
             checkMark.widthAnchor.constraint(equalToConstant: 24),
@@ -444,6 +467,8 @@ final class CreateTrackerViewController: UIViewController {
     @objc private func didTapCategoryButton() {
         // сейчас пока ставим заглушку
         selectedCategory = Category.important
+        categorySelectedLabel.text = selectedCategory?.rawValue
+        categorySelectedLabel.isHidden = false
         print("category")
     }
     
