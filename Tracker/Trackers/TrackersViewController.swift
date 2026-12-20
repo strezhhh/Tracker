@@ -18,6 +18,8 @@ final class TrackersViewController: UIViewController {
     
     private let stubImageIdentifier = "stubImage"
     
+    private let TrackerCollectionViewHeaderIdentifier = "TrackerCollectionViewHeader"
+    
     // Кложура для метода нажатия кнопки + в ячейке
     private lazy var forDoneButtonTapped: ((UUID) -> Void) = { [weak self] trackerID in
         guard let self else {
@@ -30,7 +32,7 @@ final class TrackersViewController: UIViewController {
         if Calendar.current.startOfDay(for: Date()) < selectedDate {
             return
         }
-
+        
         
         // проверим есть ли запись с текущим trackerId и выбранной датой
         if let index = trackerRecords.firstIndex(where: {
@@ -73,9 +75,67 @@ final class TrackersViewController: UIViewController {
             emoji: EmojiCollection.emojis[3],
             schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
             category: Category.home
-        )
+        ),
+        Tracker(
+            id: UUID(),
+            name: "Постирать форму и заправить кровать",
+            color: .ypSelection1,
+            emoji: EmojiCollection.emojis[3],
+            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+            category: Category.home
+        ),
+        Tracker(
+            id: UUID(),
+            name: "Постирать форму и заправить кровать",
+            color: .ypSelection1,
+            emoji: EmojiCollection.emojis[3],
+            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+            category: Category.home
+        ),
+        Tracker(
+            id: UUID(),
+            name: "Постирать форму и заправить кровать",
+            color: .ypSelection1,
+            emoji: EmojiCollection.emojis[3],
+            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+            category: Category.home
+        ),
+        Tracker(
+            id: UUID(),
+            name: "Постирать форму и заправить кровать",
+            color: .ypSelection1,
+            emoji: EmojiCollection.emojis[3],
+            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+            category: Category.home
+        ),
+        Tracker(
+            id: UUID(),
+            name: "Постирать форму и заправить кровать",
+            color: .ypSelection1,
+            emoji: EmojiCollection.emojis[3],
+            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+            category: Category.home
+        ),
+        Tracker(
+            id: UUID(),
+            name: "Постирать форму и заправить кровать",
+            color: .ypSelection1,
+            emoji: EmojiCollection.emojis[3],
+            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+            category: Category.home
+        ),
+        Tracker(
+            id: UUID(),
+            name: "Постирать форму и заправить кровать",
+            color: .ypSelection1,
+            emoji: EmojiCollection.emojis[3],
+            schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
+            category: Category.home
+        ),
+        
+        
     ]
-            
+    
     // переменная хранит датапикер
     private lazy var datePicker: UIDatePicker = {
         let datePicker = UIDatePicker()
@@ -134,7 +194,7 @@ final class TrackersViewController: UIViewController {
         return view
     }()
     
-    // переменная хранит коллекцию
+    // переменная хранит коллекцию трекеров
     private lazy var collectionView: UICollectionView = {
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())
         collectionView.translatesAutoresizingMaskIntoConstraints = false
@@ -169,9 +229,25 @@ final class TrackersViewController: UIViewController {
         setupStub()
         setupVisibleTrackersFirstTime()
         showHiddenStub()
+        registerTrackersHeader()
+        addBottomEmptySpace()
     }
     
     // MARK: - Private Methods
+    
+    // Метод зарегистрирует свойство Header в коллекцию
+    private func registerTrackersHeader() {
+        collectionView.register(
+            TrackerCollectionViewHeader.self,
+            forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader,
+            withReuseIdentifier: TrackerCollectionViewHeaderIdentifier
+        )
+    }
+    
+    // Метод добавить дополнительное пространство внизу таблицы
+    private func addBottomEmptySpace() {
+        collectionView.contentInset.bottom = 50
+    }
     
     // Настроит цвет фона экрана
     private func setupColorBackground() {
@@ -201,14 +277,14 @@ final class TrackersViewController: UIViewController {
         setupFilterButton()
     }
     
-    // тестовое задание Добавить коллекцию
+    // Добавляем коллекцию с пустым полем снизу
     private func addCollection() {
         view.addSubview(collectionView)
         NSLayoutConstraint.activate([
-            collectionView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            collectionView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 24),
             collectionView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
             collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+            collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
         ])
     }
     
@@ -384,7 +460,28 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
         layout collectionViewLayout: UICollectionViewLayout,
         insetForSectionAt section: Int
     ) -> UIEdgeInsets {
-        UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
+        UIEdgeInsets(top: 12, left: 16, bottom: 16, right: 16)
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
+        guard let header = collectionView.dequeueReusableSupplementaryView(
+            ofKind: kind,
+            withReuseIdentifier: TrackerCollectionViewHeaderIdentifier,
+            for: indexPath) as? TrackerCollectionViewHeader else {
+            return UICollectionReusableView()
+        }
+        
+        let title = "Важное"
+        header.setTitleLabel(with: title)
+        return header
+    }
+    
+    
+    // Размер Хедера
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, referenceSizeForHeaderInSection section: Int) -> CGSize {
+        
+        CGSize(width: collectionView.frame.width, height: 18)
     }
         
 }
+
