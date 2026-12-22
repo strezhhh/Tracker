@@ -497,7 +497,7 @@ final class CreateTrackerViewController: UIViewController {
         } else {
             let title = selectedDay
                 .sorted {$0.sorted < $1.sorted}
-                .map{ $0.title }.joined(separator: ", ")
+                .map{ $0.shortTitle }.joined(separator: ", ")
             scheduleSelectedLabel.text = title
             scheduleSelectedLabel.isHidden = false
         }

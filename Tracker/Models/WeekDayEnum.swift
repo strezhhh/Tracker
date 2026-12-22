@@ -16,15 +16,15 @@ enum WeekDay: UInt, CaseIterable {
     // MARK: - Properties
 
     /// Сокращенные варианты дней недели
-    var title: String {
+    var shortTitle: String {
         switch self {
-        case .monday: return String(localized: "weekDay.mon")
-        case .tuesday: return String(localized: "weekDay.tue")
-        case .wednesday: return String(localized: "weekDay.wed")
-        case .thursday: return String(localized: "weekDay.thu")
-        case .friday: return String(localized: "weekDay.fri")
-        case .saturday: return String(localized: "weekDay.sat")
-        case .sunday: return String(localized: "weekDay.sun")
+        case .monday: return LocalizedStrings.WeekDay.mon
+        case .tuesday: return LocalizedStrings.WeekDay.tue
+        case .wednesday: return LocalizedStrings.WeekDay.wed
+        case .thursday: return LocalizedStrings.WeekDay.thu
+        case .friday: return LocalizedStrings.WeekDay.fri
+        case .saturday: return LocalizedStrings.WeekDay.sat
+        case .sunday: return LocalizedStrings.WeekDay.sun
         }
     }
     
