@@ -2,6 +2,9 @@
 import UIKit
 
 enum TrackerColorPalette {
+
+    // MARK: - Properties
+
     static let colors: [UIColor] = [
         .ypSelection1,
         .ypSelection2,
