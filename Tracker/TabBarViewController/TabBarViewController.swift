@@ -4,19 +4,14 @@ final class TabBarViewController: UITabBarController {
     
     // MARK: - Private Properties
     
-    // переменная хранит название иконки ТабБара для кнопки "Трекеры"
     let trackersIconName = "TrackersIcon"
         
-    // хранит название для трекеров
     let trackersTitle = LocalizedStrings.TabBar.trackers
     
-    // переменная хранит название иконки ТабБара для "Статистика"
     let statisticsIconName =  "StatisticsIcon"
     
-    // хранит название для статистики
     let statisticsTitle = LocalizedStrings.TabBar.statistics
     
-    // Линия разделителя над TabBar
     private lazy var separatorView: UIView = {
         let view = UIView()
         view.backgroundColor = .ypGray
@@ -34,7 +29,6 @@ final class TabBarViewController: UITabBarController {
     
     // MARK: - Private Methods
     
-    // Метод создаст две кнопки ТабБары с контроллерами
     private func setupViewControllers() {
         
         let trackersViewController = TrackersViewController()
@@ -63,7 +57,6 @@ final class TabBarViewController: UITabBarController {
         self.viewControllers = [trackersNavigationController, statisticsNavigationController]
     }
     
-    // Метод добавляет разделительную линию над TabBar
     private func setupSeparatorView() {
         tabBar.addSubview(separatorView)
         NSLayoutConstraint.activate([
