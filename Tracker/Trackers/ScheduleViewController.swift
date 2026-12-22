@@ -14,7 +14,7 @@ final class ScheduleViewController: UIViewController {
     // Лейбл с фразой "Пасписание"
     private lazy var titleScheduleLabel: UILabel = {
         let label = UILabel()
-        label.text = LocalizedStrings.scheduleTitle
+        label.text = LocalizedStrings.Schedule.title
         label.font = Fonts.YPRegular16.font
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -23,7 +23,7 @@ final class ScheduleViewController: UIViewController {
     // Кнопка Готово
     private lazy var successButton: UIButton = {
         let button = UIButton()
-        button.setTitle(LocalizedStrings.scheduleSuccess, for: .normal)
+        button.setTitle(LocalizedStrings.Schedule.success, for: .normal)
         button.contentHorizontalAlignment = .center
         button.setTitleColor(.ypWhite, for: .normal)
         button.setTitleColor(.ypGray, for: .highlighted)
@@ -39,7 +39,7 @@ final class ScheduleViewController: UIViewController {
     // Лейбл Понедельник
     private lazy var mondayLabel: UILabel = {
         let label = UILabel()
-        label.text = LocalizedStrings.scheduleMonday
+        label.text = LocalizedStrings.Schedule.monday
         label.font = Fonts.YPRegular17.font
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -47,7 +47,7 @@ final class ScheduleViewController: UIViewController {
     
     private lazy var tuesdayLabel: UILabel = {
         let label = UILabel()
-        label.text = LocalizedStrings.scheduleTuesday
+        label.text = LocalizedStrings.Schedule.tuesday
         label.font = Fonts.YPRegular17.font
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -55,7 +55,7 @@ final class ScheduleViewController: UIViewController {
     
     private lazy var wednesdayLabel: UILabel = {
         let label = UILabel()
-        label.text = LocalizedStrings.scheduleWednesday
+        label.text = LocalizedStrings.Schedule.wednesday
         label.font = Fonts.YPRegular17.font
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -63,7 +63,7 @@ final class ScheduleViewController: UIViewController {
     
     private lazy var thursdayLabel: UILabel = {
         let label = UILabel()
-        label.text = LocalizedStrings.scheduleThursday
+        label.text = LocalizedStrings.Schedule.thursday
         label.font = Fonts.YPRegular17.font
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -71,7 +71,7 @@ final class ScheduleViewController: UIViewController {
     
     private lazy var fridayLabel: UILabel = {
         let label = UILabel()
-        label.text = LocalizedStrings.scheduleFriday
+        label.text = LocalizedStrings.Schedule.friday
         label.font = Fonts.YPRegular17.font
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -79,7 +79,7 @@ final class ScheduleViewController: UIViewController {
     
     private lazy var saturdayLabel: UILabel = {
         let label = UILabel()
-        label.text = LocalizedStrings.scheduleSaturday
+        label.text = LocalizedStrings.Schedule.saturday
         label.font = Fonts.YPRegular17.font
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -87,7 +87,7 @@ final class ScheduleViewController: UIViewController {
     
     private lazy var sundayLabel: UILabel = {
         let label = UILabel()
-        label.text = LocalizedStrings.scheduleSunday
+        label.text = LocalizedStrings.Schedule.sunday
         label.font = Fonts.YPRegular17.font
         label.translatesAutoresizingMaskIntoConstraints = false
         return label

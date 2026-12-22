@@ -1,8 +1,17 @@
 {
   "sourceLanguage" : "ru",
   "strings" : {
+    "categories.hobby" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хобби"
+          }
+        }
+      }
+    },
     "categories.home" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -13,18 +22,16 @@
       }
     },
     "categories.important" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Важно"
+            "value" : "Важное"
           }
         }
       }
     },
     "categories.job" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -35,18 +42,16 @@
       }
     },
     "categories.title" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Категории"
+            "value" : "Категория"
           }
         }
       }
     },
     "newTracker.buttonCancel" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -57,7 +62,6 @@
       }
     },
     "newTracker.buttonCategory" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -68,7 +72,6 @@
       }
     },
     "newTracker.buttonCreate" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -79,7 +82,6 @@
       }
     },
     "newTracker.buttonSchedule" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -90,18 +92,16 @@
       }
     },
     "newTracker.lengthError" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ограничение 38 символов "
+            "value" : "Ограничение 38 символов"
           }
         }
       }
     },
     "newTracker.stubName" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -122,7 +122,6 @@
       }
     },
     "schedule.Friday" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -133,7 +132,6 @@
       }
     },
     "schedule.Monday" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -144,7 +142,6 @@
       }
     },
     "schedule.Saturday" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -155,7 +152,6 @@
       }
     },
     "schedule.Success" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -166,7 +162,6 @@
       }
     },
     "schedule.Sunday" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -177,7 +172,6 @@
       }
     },
     "schedule.Thursday" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -188,7 +182,6 @@
       }
     },
     "schedule.Title" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -199,7 +192,6 @@
       }
     },
     "schedule.Tuesday" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -210,7 +202,6 @@
       }
     },
     "schedule.Wednesday" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -221,18 +212,16 @@
       }
     },
     "searchController.placeholder" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Введите название трекера"
+            "value" : "Поиск"
           }
         }
       }
     },
     "stub.label" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -243,18 +232,16 @@
       }
     },
     "tabBar.statistics" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Статистика"
+            "value" : "Ститистика"
           }
         }
       }
     },
     "tabBar.trackers" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -265,18 +252,16 @@
       }
     },
     "trackers.filter" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Фильтры"
+            "value" : "Фильтр"
           }
         }
       }
     },
     "trackers.title" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -287,7 +272,6 @@
       }
     },
     "weekDay.allDay" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -298,7 +282,6 @@
       }
     },
     "weekDay.fri" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -309,7 +292,6 @@
       }
     },
     "weekDay.mon" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -320,7 +302,6 @@
       }
     },
     "weekDay.sat" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -331,7 +312,6 @@
       }
     },
     "weekDay.sun" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -342,7 +322,6 @@
       }
     },
     "weekDay.thu" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -353,7 +332,6 @@
       }
     },
     "weekDay.tue" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -364,7 +342,6 @@
       }
     },
     "weekDay.wed" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -375,7 +352,6 @@
       }
     },
     "wordDay.1" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -386,7 +362,6 @@
       }
     },
     "wordDay.2" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -397,7 +372,6 @@
       }
     },
     "wordDay.5" : {
-      "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {

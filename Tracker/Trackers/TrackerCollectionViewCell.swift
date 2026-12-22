@@ -113,16 +113,16 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         let twoNumbers = number % 100
         switch twoNumbers {
         case 11, 12, 13, 14:
-            return LocalizedStrings.wordDay5
+            return LocalizedStrings.DayPluralForm.many
         default:
             let oneNumber = number % 10
             switch oneNumber {
             case 0, 5, 6, 7, 8, 9:
-                return LocalizedStrings.wordDay5
+                return LocalizedStrings.DayPluralForm.many
             case 1:
-                return LocalizedStrings.wordDay1
+                return LocalizedStrings.DayPluralForm.one
             default:
-                return LocalizedStrings.wordDay2
+                return LocalizedStrings.DayPluralForm.few
             }
         }
         

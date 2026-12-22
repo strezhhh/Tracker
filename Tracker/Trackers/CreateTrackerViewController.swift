@@ -57,7 +57,7 @@ final class CreateTrackerViewController: UIViewController {
     // Лейбл с фразой "Новая привычка"
     private lazy var titleNewTrackerLabel: UILabel = {
         let label = UILabel()
-        label.text = LocalizedStrings.newTrackerTitle
+        label.text = LocalizedStrings.NewTracker.title //.newTrackerTitle
         label.font = Fonts.YPRegular16.font
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -68,7 +68,7 @@ final class CreateTrackerViewController: UIViewController {
         let textField = PaddedTextField()
         textField.layer.cornerRadius = 16
         textField.backgroundColor = .ypBackground
-        textField.placeholder = LocalizedStrings.newTrackerStubName
+        textField.placeholder = LocalizedStrings.NewTracker.namePlaceholder
         textField.font = Fonts.YPRegular17.font
         textField.addTarget(
             self,
@@ -83,7 +83,7 @@ final class CreateTrackerViewController: UIViewController {
     // Лейбл с ошибкой о длине названия
     private lazy var titleLengthError: UILabel = {
         let label = UILabel()
-        label.text = LocalizedStrings.newTrackerLengthError
+        label.text = LocalizedStrings.NewTracker.lengthError
         label.font = Fonts.YPRegular17.font
         label.textColor = .ypRed
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -141,7 +141,7 @@ final class CreateTrackerViewController: UIViewController {
         let label = UILabel()
         label.font = Fonts.YPRegular17.font
         label.textAlignment = .left
-        label.text = LocalizedStrings.newTrackerButtonCategory
+        label.text = LocalizedStrings.NewTracker.category //.newTrackerButtonCategory
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
@@ -173,7 +173,7 @@ final class CreateTrackerViewController: UIViewController {
         let label = UILabel()
         label.font = Fonts.YPRegular17.font
         label.textAlignment = .left
-        label.text = LocalizedStrings.newTrackerButtonSchedule
+        label.text = LocalizedStrings.NewTracker.schedule
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
@@ -303,7 +303,7 @@ final class CreateTrackerViewController: UIViewController {
     // Кнопка Отменить
     private lazy var cancelButton: UIButton = {
         let button = UIButton()
-        button.setTitle(LocalizedStrings.newTrackerButtonCancel, for: .normal)
+        button.setTitle(LocalizedStrings.NewTracker.cancel, for: .normal)
         button.contentHorizontalAlignment = .center
         button.setTitleColor(.ypRed, for: .normal)
         button.setTitleColor(.ypGray, for: .highlighted)
@@ -322,7 +322,7 @@ final class CreateTrackerViewController: UIViewController {
     // Кнопка Создать
     private lazy var createButton: UIButton = {
         let button = UIButton()
-        button.setTitle(LocalizedStrings.newTrackerButtonCreate, for: .normal)
+        button.setTitle(LocalizedStrings.NewTracker.create, for: .normal)
         button.contentHorizontalAlignment = .center
         button.setTitleColor(.ypWhite, for: .normal)
         button.setTitleColor(.ypLightGray, for: .highlighted)
@@ -492,7 +492,7 @@ final class CreateTrackerViewController: UIViewController {
             return
         }
         if selectedDay.count == WeekDay.allCases.count {
-            scheduleSelectedLabel.text = LocalizedStrings.weekDayAllDay
+            scheduleSelectedLabel.text = LocalizedStrings.WeekDay.allDay
             scheduleSelectedLabel.isHidden = false
         } else {
             let title = selectedDay

@@ -2,49 +2,78 @@
 import Foundation
 
 enum LocalizedStrings {
-    static let trackersTitle = String(localized: "trackers.title")
-    static let stubLabel = String(localized: "stub.label")
-    static let trackersFilter = String(localized: "trackers.filter")
-    static let searchControllerPlaceholder = String(localized: "searchController.placeholder")
     
-    static let newTrackerButtonCategory = String(localized: "newTracker.buttonCategory")
-    static let newTrackerButtonSchedule = String(localized: "newTracker.buttonSchedule")
-    static let newTrackerStubName = String(localized: "newTracker.stubName")
-    static let newTrackerTitle = String(localized: "newTracker.title")
+    // MARK: - Trackers
+
+    enum Trackers {
+        static let title = String(localized: "trackers.title")
+        static let emptyState = String(localized: "stub.label")
+        static let filter = String(localized: "trackers.filter")
+        static let searchPlaceholder = String(localized: "searchController.placeholder")
+    }
     
-    static let wordDay1 = String(localized: "wordDay.1")
-    static let wordDay2 = String(localized: "wordDay.2")
-    static let wordDay5 = String(localized: "wordDay.5")
+    // MARK: - NewTracker
+
+    enum NewTracker {
+        static let category = String(localized: "newTracker.buttonCategory")
+        static let schedule = String(localized: "newTracker.buttonSchedule")
+        static let namePlaceholder = String(localized: "newTracker.stubName")
+        static let title = String(localized: "newTracker.title")
+        static let lengthError = String(localized: "newTracker.lengthError")
+        static let cancel = String(localized: "newTracker.buttonCancel")
+        static let create = String(localized: "newTracker.buttonCreate")
+
+    }
     
-    static let newTrackerLengthError = String(localized: "newTracker.lengthError")
-    static let newTrackerButtonCancel = String(localized: "newTracker.buttonCancel")
-    static let newTrackerButtonCreate = String(localized: "newTracker.buttonCreate")
+    // MARK: - Schedule
     
-    static let scheduleMonday = String(localized: "schedule.Monday")
-    static let scheduleTuesday = String(localized: "schedule.Tuesday")
-    static let scheduleWednesday = String(localized: "schedule.Wednesday")
-    static let scheduleThursday = String(localized: "schedule.Thursday")
-    static let scheduleFriday = String(localized: "schedule.Friday")
-    static let scheduleSaturday = String(localized: "schedule.Saturday")
-    static let scheduleSunday = String(localized: "schedule.Sunday")
-    static let scheduleTitle = String(localized: "schedule.Title")
-    static let scheduleSuccess = String(localized: "schedule.Success")
+    enum Schedule {
+        static let monday = String(localized: "schedule.Monday")
+        static let tuesday = String(localized: "schedule.Tuesday")
+        static let wednesday = String(localized: "schedule.Wednesday")
+        static let thursday = String(localized: "schedule.Thursday")
+        static let friday = String(localized: "schedule.Friday")
+        static let saturday = String(localized: "schedule.Saturday")
+        static let sunday = String(localized: "schedule.Sunday")
+        static let title = String(localized: "schedule.Title")
+        static let success = String(localized: "schedule.Success")
+    }
     
-    static let categoriesTitle = String(localized: "categories.title")
-    static let categoriesImportant = String(localized: "categories.important")
-    static let categoriesJob = String(localized: "categories.job")
-    static let categoriesHome = String(localized: "categories.home")
+    // MARK: - Cases
     
-    static let weekDayMon = String(localized: "weekDay.mon")
-    static let weekDayTue = String(localized: "weekDay.tue")
-    static let weekDayWed = String(localized: "weekDay.wed")
-    static let weekDayThu = String(localized: "weekDay.thu")
-    static let weekDayFri = String(localized: "weekDay.fri")
-    static let weekDaySat = String(localized: "weekDay.sat")
-    static let weekDaySun = String(localized: "weekDay.sun")
-    static let weekDayAllDay = String(localized: "weekDay.allDay")
+    enum DayPluralForm {
+        static let one = String(localized: "wordDay.1")
+        static let few = String(localized: "wordDay.2")
+        static let many = String(localized: "wordDay.5")
+    }
+        
+    // MARK: - WeekDay
     
-    static let tabBarStatistics = String(localized: "tabBar.statistics")
-    static let tabBarTrackers = String(localized: "tabBar.trackers")
+    enum WeekDay {
+        static let mon = String(localized: "weekDay.mon")
+        static let tue = String(localized: "weekDay.tue")
+        static let wed = String(localized: "weekDay.wed")
+        static let thu = String(localized: "weekDay.thu")
+        static let fri = String(localized: "weekDay.fri")
+        static let sat = String(localized: "weekDay.sat")
+        static let sun = String(localized: "weekDay.sun")
+        static let allDay = String(localized: "weekDay.allDay")
+    }
+        
+    // MARK: - Categories
     
+    enum Categories {
+        static let title = String(localized: "categories.title")
+        static let important = String(localized: "categories.important")
+        static let job = String(localized: "categories.job")
+        static let home = String(localized: "categories.home")
+        static let hobby = String(localized: "categories.hobby")
+    }
+            
+    // MARK: - TabBar
+    
+    enum TabBar {
+        static let statistics = String(localized: "tabBar.statistics")
+        static let trackers = String(localized: "tabBar.trackers")
+    }
 }

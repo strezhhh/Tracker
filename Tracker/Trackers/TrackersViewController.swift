@@ -151,7 +151,7 @@ final class TrackersViewController: UIViewController {
         let label = UILabel()
         let style = Fonts.YPRegular12
         label.attributedText = NSAttributedString(
-            string: LocalizedStrings.stubLabel,
+            string: LocalizedStrings.Trackers.emptyState,
             attributes: [
                 .font: style.font,
                 .foregroundColor: style.color
@@ -193,7 +193,7 @@ final class TrackersViewController: UIViewController {
     // Кнопка Фильтры
     private lazy var filterButton: UIButton = {
         let button = UIButton()
-        button.setTitle(LocalizedStrings.trackersFilter, for: .normal)
+        button.setTitle(LocalizedStrings.Trackers.filter, for: .normal)
         button.contentHorizontalAlignment = .center
         button.setTitleColor(.ypWhite, for: .normal)
         button.titleLabel?.font = Fonts.YPRegular17.font
@@ -208,7 +208,7 @@ final class TrackersViewController: UIViewController {
     // Поисковая строка
     private lazy var searchController: UISearchController = {
         let controller = UISearchController()
-        controller.searchBar.placeholder = LocalizedStrings.searchControllerPlaceholder
+        controller.searchBar.placeholder = LocalizedStrings.Trackers.searchPlaceholder
         controller.obscuresBackgroundDuringPresentation = false
         return controller
     }()
@@ -304,7 +304,7 @@ final class TrackersViewController: UIViewController {
     
     // NavigatorBar. Настраиваем большой заголовок
     private func setupLargeTitle() {
-        navigationItem.title = LocalizedStrings.trackersTitle
+        navigationItem.title = LocalizedStrings.Trackers.title
         navigationController?.navigationBar.prefersLargeTitles = true
         navigationItem.largeTitleDisplayMode = .always
         navigationController?.navigationBar.largeTitleTextAttributes = [
