@@ -495,9 +495,10 @@ final class CreateTrackerViewController: UIViewController {
             scheduleSelectedLabel.text = LocalizedStrings.WeekDay.allDay
             scheduleSelectedLabel.isHidden = false
         } else {
-            let title = selectedDay
-                .sorted {$0.sorted < $1.sorted}
-                .map{ $0.shortTitle }.joined(separator: ", ")
+            let title = WeekDay.allCases
+                .filter { selectedDay.contains($0) }
+                .map { $0.shortTitle }
+                .joined(separator: ", ")
             scheduleSelectedLabel.text = title
             scheduleSelectedLabel.isHidden = false
         }
