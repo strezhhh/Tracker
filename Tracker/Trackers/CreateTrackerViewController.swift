@@ -10,7 +10,7 @@ final class CreateTrackerViewController: UIViewController {
     // Кложура для метода нажатия кнопки Готово в Расписании
     private lazy var scheduleSuccessButtonTapped: (([WeekDay]) -> Void) = { [weak self] days in
         guard let self else {
-            Applogger.error("Self пустой")
+            AppLogger.error("Self пустой")
             return
         }
         self.selectedDay = days
@@ -563,7 +563,7 @@ final class CreateTrackerViewController: UIViewController {
             let selectedCategory,
             let selectedDay
                 else {
-            Applogger.error("Название или выбранная категория или выбранные дни")
+            AppLogger.error("Название или выбранная категория или выбранные дни")
             return
         }
         // временно сделаем рандомный выбор цвета из массива цветов

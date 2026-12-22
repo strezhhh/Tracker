@@ -63,7 +63,7 @@ final class TrackersViewController: UIViewController {
     // Кложура для метода нажатия кнопки + в ячейке
     private lazy var forDoneButtonTapped: ((UUID) -> Void) = { [weak self] trackerID in
         guard let self else {
-            Applogger.error("Self пустой")
+            AppLogger.error("Self пустой")
             return
         }
         let selectedDate = Calendar.current.startOfDay(for: datePicker.date)
@@ -404,7 +404,7 @@ extension TrackersViewController: UICollectionViewDataSource {
     // создаем ячейку и задаем кложуру для обработки нажатия на doneButton
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as? TrackerCollectionViewCell else {
-            Applogger.error("Не удалось создать ячейку TrackerCollectionViewCell")
+            AppLogger.error("Не удалось создать ячейку TrackerCollectionViewCell")
             return UICollectionViewCell()
         }
         
