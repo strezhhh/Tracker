@@ -13,10 +13,10 @@ enum AppLogger {
         file: String = #file,
         line: Int = #line
     ) {
-        let fileName = URL(fileURLWithPath: file).lastPathComponent
+        let info = whereWasCalled(file: file, function: function, line: line)
         logger.error(
 """
-\(message). Error: \(error?.localizedDescription ?? "отсутствует"). \(fileName)/\(function)/\(line)
+\(message). Error: \(error?.localizedDescription ?? "отсутствует"). \(info)
 
 """
         )
@@ -28,12 +28,17 @@ enum AppLogger {
         file: String = #file,
         line: Int = #line
     ) {
-        let fileName = URL(fileURLWithPath: file).lastPathComponent
+        let info = whereWasCalled(file: file, function: function, line: line)
         logger.info(
 """
-\(message). \(fileName)/\(function)/\(line)
+\(message). \(info)
 
 """
         )
+    }
+    
+    private static func whereWasCalled(file: String, function: String, line: Int) -> String {
+        let fileName = URL(fileURLWithPath: file).lastPathComponent
+        return fileName + function + String(line)
     }
 }
