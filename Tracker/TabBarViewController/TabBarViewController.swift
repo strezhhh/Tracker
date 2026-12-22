@@ -1,5 +1,4 @@
 import UIKit
-import Logging
 
 final class TabBarViewController: UITabBarController {
     
