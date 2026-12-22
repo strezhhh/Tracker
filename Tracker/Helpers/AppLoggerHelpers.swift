@@ -4,7 +4,7 @@ import Logging
 // Расширение функционала логирования ошибок
 
 enum AppLogger {
-    static let logger = Logger(label: "ru.strezhhh.Tracker")
+    private static let logger = Logger(label: "ru.strezhhh.Tracker")
     
     static func error(
         _ message: String,
