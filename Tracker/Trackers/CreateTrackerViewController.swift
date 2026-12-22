@@ -32,7 +32,7 @@ final class CreateTrackerViewController: UIViewController {
     private var selectedEmoji: EmojiCollection?
     
     // Переменная хранит выбранный цвет
-    private var selectedColor: ColorCollection?
+    private var selectedColor: TrackerColorPalette?
     
     // TODO!
     // Тут хранится расписание
@@ -568,7 +568,7 @@ final class CreateTrackerViewController: UIViewController {
             return
         }
         // временно сделаем рандомный выбор цвета из массива цветов
-        let randomColor = ColorCollection.colors.randomElement()
+        let randomColor = TrackerColorPalette.colors.randomElement()
         newTracker = TrackerCategory(
             title: selectedCategory,
             trackers: [

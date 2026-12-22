@@ -15,21 +15,21 @@ final class TrackersViewController: UIViewController {
                 Tracker(
                     id: UUID(),
                     name: "Подтянуться",
-                    color: ColorCollection.colors.randomElement(),
+                    color: TrackerColorPalette.colors.randomElement(),
                     emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),
                 Tracker(
                     id: UUID(),
                     name: "Отжаться",
-                    color: ColorCollection.colors.randomElement(),
+                    color: TrackerColorPalette.colors.randomElement(),
                     emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),
                 Tracker(
                     id: UUID(),
                     name: "Пробежаться",
-                    color: ColorCollection.colors.randomElement(),
+                    color: TrackerColorPalette.colors.randomElement(),
                     emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),
@@ -40,7 +40,7 @@ final class TrackersViewController: UIViewController {
                 Tracker(
                     id: UUID(),
                     name: "Постирать форму",
-                    color: ColorCollection.colors.randomElement(),
+                    color: TrackerColorPalette.colors.randomElement(),
                     emoji: EmojiCollection.emojis.randomElement(),
                     schedule: [WeekDay.friday, WeekDay.sunday, WeekDay.monday],
                 ),

@@ -1,7 +1,7 @@
 
 import UIKit
 
-enum ColorCollection {
+enum TrackerColorPalette {
     static let colors: [UIColor] = [
         .ypSelection1,
         .ypSelection2,
