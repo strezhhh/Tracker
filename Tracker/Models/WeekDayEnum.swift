@@ -2,6 +2,9 @@
 import UIKit
 
 enum WeekDay: UInt, CaseIterable {
+    
+    // MARK: - Cases
+
     case monday = 2
     case tuesday = 3
     case wednesday = 4
@@ -10,6 +13,9 @@ enum WeekDay: UInt, CaseIterable {
     case saturday = 7
     case sunday = 1
     
+    // MARK: - Properties
+
+    /// Сокращенные варианты дней недели
     var title: String {
         switch self {
         case .monday: return String(localized: "weekDay.mon")
@@ -22,6 +28,7 @@ enum WeekDay: UInt, CaseIterable {
         }
     }
     
+    ///  Изменение нумерации для привычной сортировки дней недели
     var sorted: Int {
         switch self {
         case .monday: 1
