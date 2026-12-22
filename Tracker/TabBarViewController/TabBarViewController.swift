@@ -11,13 +11,13 @@ final class TabBarViewController: UITabBarController {
     let trackersTitle = LocalizedStrings.TabBar.trackers
     
     // переменная хранит название иконки ТабБара для "Статистика"
-    let statsIconName =  "StatisticsIcon"
+    let statisticsIconName =  "StatisticsIcon"
     
     // хранит название для статистики
-    let statsTitle = LocalizedStrings.TabBar.statistics
+    let statisticsTitle = LocalizedStrings.TabBar.statistics
     
     // Линия разделителя над TabBar
-    private lazy var separatorLineView: UIView = {
+    private lazy var separatorView: UIView = {
         let view = UIView()
         view.backgroundColor = .ypGray
         view.translatesAutoresizingMaskIntoConstraints = false
@@ -29,7 +29,7 @@ final class TabBarViewController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupViewControllers()
-        setupSeparatorLineTabBar()
+        setupSeparatorView()
     }
     
     // MARK: - Private Methods
@@ -55,8 +55,8 @@ final class TabBarViewController: UITabBarController {
         )
         
         statisticsNavigationController.tabBarItem = UITabBarItem(
-            title: statsTitle,
-            image: UIImage(named: statsIconName),
+            title: statisticsTitle,
+            image: UIImage(named: statisticsIconName),
             selectedImage: nil
         )
         
@@ -64,13 +64,13 @@ final class TabBarViewController: UITabBarController {
     }
     
     // Метод добавляет разделительную линию над TabBar
-    private func setupSeparatorLineTabBar() {
-        tabBar.addSubview(separatorLineView)
+    private func setupSeparatorView() {
+        tabBar.addSubview(separatorView)
         NSLayoutConstraint.activate([
-            separatorLineView.topAnchor.constraint(equalTo: tabBar.topAnchor),
-            separatorLineView.leadingAnchor.constraint(equalTo: tabBar.leadingAnchor),
-            separatorLineView.trailingAnchor.constraint(equalTo: tabBar.trailingAnchor),
-            separatorLineView.heightAnchor.constraint(
+            separatorView.topAnchor.constraint(equalTo: tabBar.topAnchor),
+            separatorView.leadingAnchor.constraint(equalTo: tabBar.leadingAnchor),
+            separatorView.trailingAnchor.constraint(equalTo: tabBar.trailingAnchor),
+            separatorView.heightAnchor.constraint(
                 equalToConstant: 1 / UIScreen.main.scale
             )
         ])
